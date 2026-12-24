@@ -1,0 +1,259 @@
+/* ===== lumina.css : reference LUMINA glass dashboard ===== */
+
+/* ---------- Palette ---------- */
+:root {
+  --bg: #3b2f8f;
+  --text: #f2f0ff;
+  --muted: rgba(226, 232, 255, 0.74);
+  --border: rgba(255, 255, 255, 0.22);
+  --card: rgba(255, 255, 255, 0.13);
+  --surface: rgba(255, 255, 255, 0.11);
+  --surface-strong: rgba(255, 255, 255, 0.17);
+  --field: rgba(255, 255, 255, 0.12);
+  --glass: rgba(255, 255, 255, 0.12);
+  --ring: rgba(255, 255, 255, 0.4);
+  --radius: 20px;
+  --shadow: 0 8px 30px rgba(15, 10, 60, 0.25);
+  --shadow-lg: 0 20px 46px rgba(15, 10, 60, 0.38);
+  --grad: linear-gradient(135deg, #818cf8, #c084fc);
+  --glow: 0 10px 30px rgba(168, 85, 247, 0.45);
+  --primary: #a5b4fc;
+}
+
+/* ---------- Background: vivid gradient + glows ---------- */
+body {
+  color: var(--text) !important;
+  background: linear-gradient(120deg, #27256b 0%, #4c1d95 26%, #7e22ce 50%, #a21caf 74%, #0f766e 130%) !important;
+  background-attachment: fixed !important;
+  min-height: 100vh;
+}
+body::before {
+  display: block !important;
+  content: "" !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: -2 !important;
+  pointer-events: none !important;
+  background:
+    radial-gradient(circle at 10% 8%, rgba(56, 189, 248, 0.34), transparent 46%),
+    radial-gradient(circle at 88% 10%, rgba(236, 72, 153, 0.38), transparent 46%),
+    radial-gradient(circle at 55% 92%, rgba(129, 140, 248, 0.32), transparent 55%) !important;
+}
+body::after { display: none !important; }
+
+main, .content, .main-content, .page { background: transparent !important; color: var(--text); }
+
+/* ---------- Glass panes ---------- */
+.sidebar, .topbar, .search, .card, .stat, .panel, .chart-card,
+.dash-grid > *, .detail, .empty, .bill-box, .status-card, .info-item,
+.notes-box, .view-toggle, #banner > * {
+  background: var(--glass) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.3) !important;
+  backdrop-filter: blur(22px) saturate(1.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+  -webkit-box-shadow: 0 8px 26px rgba(15, 10, 60, 0.22) !important;
+  box-shadow: 0 8px 26px rgba(15, 10, 60, 0.22) !important;
+}
+
+/* ---------- Sidebar (floating glass) ---------- */
+.sidebar {
+  margin: 18px 0 18px 18px !important;
+  height: calc(100vh - 36px) !important;
+  border-radius: 26px !important;
+  padding: 22px 16px !important;
+  overflow-y: auto;
+}
+.logo { margin-bottom: 20px !important; }
+.logo-mark { background: linear-gradient(135deg, #7dd3fc, #818cf8, #e879f9) !important; box-shadow: none !important; border-radius: 14px; }
+.logo-text { color: #ffffff !important; font-weight: 800; letter-spacing: .12em; background: none !important; -webkit-text-fill-color: #ffffff !important; }
+.logo-text span { color: #c7d2fe !important; background: none !important; -webkit-text-fill-color: #c7d2fe !important; }
+
+.nav { display: grid; gap: 6px; }
+.nav a {
+  color: rgba(238, 236, 255, 0.78) !important;
+  border-radius: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 11px 14px;
+}
+.nav a:hover { background: rgba(255, 255, 255, 0.12) !important; color: #ffffff !important; }
+.nav a.active, .nav a.is-active { background: rgba(255, 255, 255, 0.95) !important; color: #37306b !important; box-shadow: 0 8px 18px rgba(20, 10, 60, 0.28) !important; }
+.nav a.active::before { display: none !important; }
+
+.profile-btn {
+  border-radius: 18px !important;
+  padding: 12px !important;
+  background: rgba(255, 255, 255, 0.10) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+.profile-btn:hover { background: rgba(255, 255, 255, 0.18) !important; }
+.avatar { background: linear-gradient(135deg, #a5b4fc, #c084fc) !important; color: #fff !important; border: 2px solid rgba(255, 255, 255, 0.55) !important; box-shadow: none !important; }
+.profile-text strong { color: #ffffff; }
+.profile-text small { color: rgba(238, 236, 255, 0.72) !important; }
+.sidebar-note { display: none; }
+
+/* ---------- Topbar ---------- */
+.topbar { background: transparent !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.search {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.26) !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  backdrop-filter: blur(12px) !important;
+}
+.search::placeholder { color: rgba(238, 236, 255, 0.66); }
+.search:focus { background: rgba(255, 255, 255, 0.22) !important; border-color: rgba(255, 255, 255, 0.45) !important; box-shadow: none !important; }
+.theme-toggle, .theme-btn { background: rgba(255, 255, 255, 0.14) !important; color: #ffffff !important; border: 1px solid rgba(255, 255, 255, 0.22) !important; border-radius: 50px; -webkit-backdrop-filter: blur(10px) !important; }
+
+/* ---------- Titles ---------- */
+.page-title, .page-heading h1, h1.page-title {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: none !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  font-size: clamp(1.55rem, 2.4vw, 2.15rem);
+}
+.greeting, .greeting-title { color: #ffffff !important; font-size: clamp(1.6rem, 2.5vw, 2.2rem); font-weight: 800; letter-spacing: -0.03em; }
+.page-sub, .greeting-sub { color: var(--muted) !important; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  background: var(--grad) !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 12px;
+  font-weight: 700;
+  box-shadow: var(--glow) !important;
+}
+.btn:hover { filter: brightness(1.07); transform: none; }
+.btn-secondary { background: rgba(255, 255, 255, 0.14) !important; color: #ffffff !important; border: 1px solid rgba(255, 255, 255, 0.25) !important; box-shadow: none !important; }
+
+/* ---------- Stat cards ---------- */
+.stat {
+  border-radius: 22px !important;
+  padding: 20px !important;
+  color: #ffffff !important;
+}
+.stat p { color: rgba(238, 236, 255, 0.82) !important; font-size: 0.8rem !important; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.stat h3, .stat strong { color: #ffffff !important; font-size: 2rem !important; font-weight: 800 !important; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.stat::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 22px !important;
+  right: 22px !important;
+  width: 54px !important;
+  height: 54px !important;
+  border-radius: 16px !important;
+  background: linear-gradient(135deg, #818cf8, #c084fc) !important;
+  box-shadow: 0 8px 20px rgba(129, 140, 248, 0.4) !important;
+}
+.stat.success::before { background: linear-gradient(135deg, #34d399, #22d3ee) !important; box-shadow: 0 8px 20px rgba(52, 211, 153, 0.4) !important; }
+.stat.warning::before { background: linear-gradient(135deg, #fbbf24, #f97316) !important; box-shadow: 0 8px 20px rgba(251, 191, 36, 0.38) !important; }
+.stat.danger::before  { background: linear-gradient(135deg, #fb7185, #e879f9) !important; box-shadow: 0 8px 20px rgba(251, 113, 133, 0.4) !important; }
+.stat::after { display: none !important; }
+.stat-meter { background: rgba(255, 255, 255, 0.22) !important; }
+.stat-meter span { background: #6ee7b7 !important; box-shadow: none !important; }
+.stat.success .stat-meter span { background: #34d399 !important; }
+.stat.warning .stat-meter span { background: #fbbf24 !important; }
+.stat.danger .stat-meter span  { background: #fb7185 !important; }
+.stat-note { color: rgba(238, 236, 255, 0.8) !important; }
+
+/* Hero value card */
+.stat.value {
+  background: linear-gradient(135deg, #22c55e 0%, #0ea5e9 100%) !important;
+  border: none !important;
+  box-shadow: 0 18px 44px rgba(34, 197, 94, 0.35) !important;
+}
+.stat.value::before { background: rgba(255, 255, 255, 0.22) !important; box-shadow: none !important; }
+.stat.value h3 { font-size: 2.5rem !important; }
+
+/* ---------- Dashboard panels (donut / bars) ---------- */
+.dash-grid > *, .chart-card, .panel {
+  border-radius: 22px !important;
+  padding: 22px !important;
+  color: #ffffff !important;
+}
+
+/* ---------- Product cards ---------- */
+.card {
+  border-radius: 22px !important;
+  overflow: hidden;
+  padding: 0 !important;
+}
+.card:hover { transform: translateY(-3px) !important; box-shadow: var(--shadow-lg) !important; border-color: rgba(255, 255, 255, 0.38) !important; }
+.card h4 { color: #ffffff; font-weight: 800; }
+.card small, .card .meta { color: var(--muted); }
+.card .price { color: #ffffff !important; font-weight: 800 !important; font-variant-numeric: tabular-nums; }
+.thumb {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff !important;
+}
+.thumb.brand {
+  background: linear-gradient(135deg, hsl(var(--bh) 75% 60%), hsl(calc(var(--bh) + 40) 72% 44%)) !important;
+  color: #ffffff !important;
+}
+.thumb.brand b { color: #ffffff !important; text-shadow: 0 3px 10px rgba(0, 0, 0, 0.35); }
+.thumb.brand small { color: rgba(255, 255, 255, 0.92) !important; }
+.bill-tag { background: rgba(255, 255, 255, 0.2) !important; color: #ffffff !important; border: 1px solid rgba(255, 255, 255, 0.3) !important; }
+
+.badge { background: rgba(255, 255, 255, 0.16) !important; color: #ffffff !important; border: 0 !important; }
+.badge.active  { background: rgba(52, 211, 153, 0.3) !important; color: #a7f3d0 !important; }
+.badge.expiring { background: rgba(251, 191, 36, 0.3) !important; color: #fde68a !important; }
+.badge.expired { background: rgba(251, 113, 133, 0.3) !important; color: #fecdd3 !important; }
+
+/* ---------- Category chart rows ---------- */
+.cat-icon { background: rgba(255, 255, 255, 0.16) !important; color: #ffffff !important; }
+.cat-name, .cat-amount { color: #ffffff; }
+.cat-name small { color: var(--muted) !important; }
+.cat-track { background: rgba(255, 255, 255, 0.18) !important; }
+.cat-fill { background: linear-gradient(90deg, #c7d2fe, #f472b6) !important; }
+
+/* ---------- Toasts / Dialogs ---------- */
+.toast { background: rgba(18, 12, 48, 0.88) !important; color: #ffffff !important; border: 1px solid rgba(255, 255, 255, 0.2) !important; border-left-width: 4px !important; -webkit-backdrop-filter: blur(10px) !important; backdrop-filter: blur(10px) !important; border-radius: 16px !important; box-shadow: 0 18px 40px rgba(10, 6, 40, 0.45) !important; }
+.toast-text { color: #ffffff !important; }
+.toast-close { color: rgba(238, 236, 255, 0.7) !important; }
+.toast--error { border-left-color: #fb7185 !important; }
+.toast--info  { border-left-color: #a5b4fc !important; }
+.toast--success { border-left-color: #34d399 !important; }
+
+.dialog-backdrop { background: rgba(20, 10, 45, 0.62) !important; }
+.dialog { background: #221a44 !important; color: #ffffff !important; border: 1px solid rgba(255, 255, 255, 0.2) !important; box-shadow: var(--shadow-lg) !important; }
+.dialog-msg { color: var(--muted) !important; }
+.dialog-title { color: #ffffff !important; }
+.dialog-input { background: rgba(255, 255, 255, 0.08) !important; color: #ffffff !important; border: 1px solid rgba(255, 255, 255, 0.28) !important; }
+.dialog-input::placeholder { color: rgba(238, 236, 255, 0.55); }
+
+/* ---------- Mobile bottom nav ---------- */
+.bottom-nav {
+  background: rgba(18, 12, 48, 0.9) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  backdrop-filter: blur(20px) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+.bottom-nav__link { color: rgba(238, 236, 255, 0.72) !important; }
+.bottom-nav__link.is-active { color: #c7d2fe !important; }
+.bottom-nav__add { background: var(--grad) !important; box-shadow: none !important; }
+
+/* ---------- Skeleton ---------- */
+.skeleton, .thumb.is-loading {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.12) 25%, rgba(255, 255, 255, 0.24) 50%, rgba(255, 255, 255, 0.12) 75%) !important;
+  background-size: 200% 100% !important;
+}
+
+/* ---------- Print: light ---------- */
+@media print {
+  body { background: #ffffff !important; color: #0f172a !important; }
+  body::before { display: none !important; }
+  .sidebar { display: none !important; }
+  .card, .stat, .dash-grid > *, .panel { background: #ffffff !important; color: #0f172a !important; border: 1px solid #e2e8f0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .stat.value { background: #ffffff !important; color: #0f172a !important; box-shadow: none !important; }
+  .stat p, .stat h3, .stat-note, .stat .value, .cat-name, .cat-amount, .card h4, .card .price, .back-link { color: #0f172a !important; }
+  .stat::before { background: #e0e7ff !important; box-shadow: none !important; }
+  .stat.value::before { background: #e0e7ff !important; }
+}
