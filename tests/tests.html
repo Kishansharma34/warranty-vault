@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warranty Vault - Unit Tests</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 30px auto; padding: 0 16px; }
+    h2 { margin: 24px 0 8px; font-size: 18px; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { padding: 6px 10px; border-radius: 6px; margin-bottom: 4px; font-size: 14px; }
+    li.pass { background: #ecfdf5; color: #065f46; }
+    li.fail { background: #fef2f2; color: #991b1b; }
+    #summary { font-weight: 700; font-size: 20px; }
+    #summary.pass { color: #059669; }
+    #summary.fail { color: #dc2626; }
+  </style>
+</head>
+<body>
+  <h1>Unit tests</h1>
+  <p id="summary">Running...</p>
+  <ul id="results"></ul>
+  <script type="module">
+    import "./utils.test.js";
+    import "./filters.test.js";
+    import { renderResults } from "./test-runner.js";
+    renderResults();
+  </script>
+</body>
+</html>

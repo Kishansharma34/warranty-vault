@@ -187,3 +187,7 @@ refresh = startRouter((path) => {
 
 renderBanner();
 notifyOnOpen(products);
+import "./ui/mobileNav.js";
+import "./ui/pwa.js";
+
+import "./ui/theme.js";
