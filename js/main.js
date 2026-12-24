@@ -206,3 +206,4 @@ import "./ui/theme.js";
 import "./ui/profileCard.js";
 import "./ui/thumbs.js";
 import "./ui/motion.js";
+import "./ui/splash.js";
