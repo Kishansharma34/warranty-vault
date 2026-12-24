@@ -1,11 +1,11 @@
 import { ProductForm } from "../components/ProductForm.js";
 import { validateProduct } from "../utils/validate.js";
 
-export function openAddProductModal(onSave) {
-  // Modal pehle se khula hai to dobara mat kholo
+// existing diya to edit mode, nahi diya to add mode
+export function openProductModal(onSave, existing = null) {
   if (document.getElementById("modal")) return;
 
-  document.body.insertAdjacentHTML("beforeend", ProductForm());
+  document.body.insertAdjacentHTML("beforeend", ProductForm(existing));
 
   const modal = document.getElementById("modal");
   const form = document.getElementById("productForm");
@@ -21,7 +21,6 @@ export function openAddProductModal(onSave) {
   }
   document.addEventListener("keydown", onKey);
 
-  // Bahar click ya X / Cancel par band (event delegation)
   modal.addEventListener("click", (e) => {
     if (e.target === modal || e.target.closest("[data-close]")) close();
   });
@@ -32,7 +31,6 @@ export function openAddProductModal(onSave) {
     const data = Object.fromEntries(new FormData(form));
     const errors = validateProduct(data);
 
-    // Har field ke neeche error dikhao (ya hatao)
     form.querySelectorAll("[data-error]").forEach((el) => {
       el.textContent = errors[el.dataset.error] || "";
     });
@@ -43,8 +41,10 @@ export function openAddProductModal(onSave) {
       return;
     }
 
+    const now = new Date().toISOString();
     const product = {
-      id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+      ...(existing || {}), // edit mein purani extra fields bachi rahein
+      id: existing?.id ?? (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())),
       name: data.name.trim(),
       brand: data.brand.trim(),
       category: data.category,
@@ -53,7 +53,8 @@ export function openAddProductModal(onSave) {
       warrantyMonths: Number(data.warrantyMonths),
       serviceCenter: { phone: data.servicePhone.trim() },
       notes: data.notes.trim(),
-      createdAt: new Date().toISOString(),
+      createdAt: existing?.createdAt ?? now,
+      updatedAt: now,
     };
 
     onSave(product);
