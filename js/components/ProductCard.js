@@ -22,6 +22,7 @@ export function ProductCard(product) {
       <small>Expiry: ${formatDate(expiry)}</small>
       <p class="price">${formatPrice(product.price)}</p>
       <span class="badge ${status}">${statusText(status, daysLeft)}</span>
+      ${product.hasBill ? `<small class="bill-tag">🧾 Bill saved</small>` : ""}
     </article>
   `;
 }

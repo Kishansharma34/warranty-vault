@@ -4,6 +4,9 @@
 @import "./modal.css";
 @import "./detail.css";
 @import "./toolbar.css";
+@import "./bill.css";
+@import "./settings.css";
+@import "./print.css";
 
 * {
   box-sizing: border-box;

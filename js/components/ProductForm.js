@@ -67,6 +67,17 @@ export function ProductForm(product = null) {
             </div>
 
             <div class="field full">
+              <label for="billFile">🧾 Bill ki photo</label>
+              <input id="billFile" type="file" accept="image/*" />
+              <div class="bill-preview" id="billPreview" hidden>
+                <img id="billPreviewImg" alt="Bill preview" />
+                <button type="button" class="btn-secondary" id="billRemove">Photo hatao</button>
+              </div>
+              <small class="muted" id="billInfo"></small>
+              <small class="error" id="billError"></small>
+            </div>
+
+            <div class="field full">
               <label for="notes">Notes</label>
               <textarea id="notes" name="notes" rows="3" placeholder="Jaise: Motor par 5 saal warranty">${v(p.notes)}</textarea>
             </div>

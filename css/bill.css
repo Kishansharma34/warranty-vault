@@ -1,0 +1,84 @@
+.bill-tag {
+  margin-top: 8px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Form ke andar preview */
+.bill-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.bill-preview[hidden] {
+  display: none;
+}
+
+.bill-preview img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+/* Detail page par bill */
+.bill-box {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 14px;
+  color: var(--muted);
+}
+
+.bill-img {
+  display: block;
+  max-width: 100%;
+  max-height: 320px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  cursor: zoom-in;
+}
+
+.bill-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.link-btn {
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* Full screen zoom */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  display: grid;
+  place-items: center;
+  z-index: 200;
+  cursor: zoom-out;
+  padding: 16px;
+}
+
+.lightbox img {
+  max-width: 95vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 28px;
+}

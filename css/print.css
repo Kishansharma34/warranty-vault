@@ -1,0 +1,56 @@
+.print-only {
+  display: none;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .sidebar,
+  .topbar,
+  #banner,
+  .back-link,
+  .detail-actions,
+  .bill-actions,
+  .lightbox,
+  .modal-backdrop {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  #content {
+    padding: 0;
+  }
+
+  .print-only {
+    display: block;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .detail {
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .info-item,
+  .notes-box,
+  .bill-box {
+    background: #fff;
+    border: 1px solid #ddd;
+  }
+
+  .bill-img {
+    max-height: none;
+    page-break-inside: avoid;
+  }
+}

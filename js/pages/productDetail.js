@@ -7,6 +7,67 @@ import {
   statusText,
   categoryIcons,
 } from "../utils/format.js";
+import { getImage } from "../services/imageDB.js";
+import { downloadWarrantyReminder } from "../utils/calendar.js";
+
+let currentUrl = null; // bill photo ka object URL (naya aane par purana revoke)
+
+function openLightbox(url, alt) {
+  if (document.getElementById("lightbox")) return;
+
+  document.body.insertAdjacentHTML(
+    "beforeend",
+    `<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bill photo">
+       <button type="button" class="lightbox-close" aria-label="Close">✕</button>
+       <img src="${url}" alt="${alt}" />
+     </div>`
+  );
+
+  const box = document.getElementById("lightbox");
+
+  function close() {
+    box.remove();
+    document.removeEventListener("keydown", onKey);
+  }
+  function onKey(e) {
+    if (e.key === "Escape") close();
+  }
+
+  document.addEventListener("keydown", onKey);
+  box.addEventListener("click", close);
+}
+
+async function loadBill(container, product) {
+  const box = container.querySelector("#billBox");
+  try {
+    const blob = await getImage(product.id);
+
+    // User tab tak dusre page par chala gaya ho to kuch mat karo
+    if (!box || !box.isConnected) return;
+
+    if (!blob) {
+      box.textContent = "Bill photo nahi mili (shayad browser data clear hua hai). Edit karke dobara add karo.";
+      return;
+    }
+
+    if (currentUrl) URL.revokeObjectURL(currentUrl);
+    currentUrl = URL.createObjectURL(blob);
+
+    const alt = `${product.name} ka bill`;
+    box.innerHTML = `
+      <img class="bill-img" src="${currentUrl}" alt="${escapeHTML(alt)}" title="Zoom karne ke liye click karo" />
+      <div class="bill-actions">
+        <small class="muted">Zoom karne ke liye photo par click karo</small>
+        <a class="btn-secondary link-btn" href="${currentUrl}" download="${escapeHTML(product.name)}-bill.jpg">⬇ Download</a>
+      </div>
+    `;
+    box
+      .querySelector(".bill-img")
+      .addEventListener("click", () => openLightbox(currentUrl, escapeHTML(alt)));
+  } catch {
+    if (box?.isConnected) box.textContent = "Bill photo load nahi ho payi.";
+  }
+}
 
 export function renderProductDetail(container, product, { onEdit, onDelete }) {
   if (!product) {
@@ -38,12 +99,20 @@ export function renderProductDetail(container, product, { onEdit, onDelete }) {
     <a class="back-link" href="#/">← Back</a>
 
     <section class="detail">
+      <p class="print-only">Warranty Claim Sheet · WarrantyVault · ${formatDate(new Date())}</p>
+
       <div class="detail-head">
         <div>
           <h1>${icon} ${escapeHTML(product.name)}</h1>
           <p>${escapeHTML(product.brand || "Brand nahi diya")} · ${escapeHTML(product.category)}</p>
         </div>
         <div class="detail-actions">
+          ${
+            status !== "expired"
+              ? `<button class="btn-secondary" data-action="calendar" title="Phone calendar mein reminder lagao">📅 Calendar</button>`
+              : ""
+          }
+          <button class="btn-secondary" data-action="print" title="Claim ke liye print karo">🖨️ Print</button>
           <button class="btn-secondary" data-action="edit">✏️ Edit</button>
           <button class="btn-danger" data-action="delete">🗑️ Delete</button>
         </div>
@@ -64,6 +133,13 @@ export function renderProductDetail(container, product, { onEdit, onDelete }) {
         <div class="info-item"><span>Service Center</span><strong>${phoneHtml}</strong></div>
       </div>
 
+      <h2 class="section-title">🧾 Bill</h2>
+      <div class="bill-box" id="billBox">${
+        product.hasBill
+          ? "Photo load ho rahi hai..."
+          : "Bill ki photo nahi lagayi. Edit karke add kar sakte ho."
+      }</div>
+
       <h2 class="section-title">Notes</h2>
       <div class="notes-box">${product.notes ? escapeHTML(product.notes) : "Koi notes nahi."}</div>
     </section>
@@ -71,4 +147,10 @@ export function renderProductDetail(container, product, { onEdit, onDelete }) {
 
   container.querySelector('[data-action="edit"]').addEventListener("click", onEdit);
   container.querySelector('[data-action="delete"]').addEventListener("click", onDelete);
+  container.querySelector('[data-action="print"]').addEventListener("click", () => window.print());
+  container
+    .querySelector('[data-action="calendar"]')
+    ?.addEventListener("click", () => downloadWarrantyReminder(product, expiry));
+
+  if (product.hasBill) loadBill(container, product);
 }
