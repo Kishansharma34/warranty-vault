@@ -3,6 +3,7 @@
 @import "./components.css";
 @import "./modal.css";
 @import "./detail.css";
+@import "./toolbar.css";
 
 * {
   box-sizing: border-box;

@@ -1,12 +1,17 @@
 import { loadProducts, saveProducts } from "./services/storage.js";
 import { addRoute, startRouter } from "./router.js";
 import { renderDashboard } from "./pages/dashboard.js";
-import { renderProductList } from "./pages/productList.js";
+import { renderProductList, renderProductsPage } from "./pages/productList.js";
 import { renderProductDetail } from "./pages/productDetail.js";
 import { openProductModal } from "./pages/productModal.js";
+import { defaultFilters } from "./utils/filters.js";
+import { debounce } from "./utils/debounce.js";
 
 const app = document.getElementById("content");
+const searchInput = document.querySelector(".search");
+
 let products = loadProducts();
+const filters = { ...defaultFilters };
 let refresh = () => {};
 
 // Data badlo, save karo, current page dobara draw karo
@@ -16,11 +21,20 @@ function update(nextProducts) {
   refresh();
 }
 
+function clearFilters() {
+  Object.assign(filters, defaultFilters);
+  searchInput.value = "";
+  refresh();
+}
+
 // ---- Routes ----
 addRoute("/", () => renderDashboard(app, products));
 
 addRoute("/products", () =>
-  renderProductList(app, products, { title: "📦 Saare Products" })
+  renderProductsPage(app, products, filters, {
+    onChange: (patch) => Object.assign(filters, patch),
+    onClear: clearFilters,
+  })
 );
 
 addRoute("/expiring", () =>
@@ -65,6 +79,40 @@ document.getElementById("addBtn").addEventListener("click", () => {
 app.addEventListener("click", (e) => {
   const card = e.target.closest(".card[data-id]");
   if (card) location.hash = `#/product/${encodeURIComponent(card.dataset.id)}`;
+});
+
+// Search: type rukne ke 250ms baad filter lagao
+searchInput.placeholder = "🔍 Search products...  ( / dabao )";
+
+searchInput.addEventListener(
+  "input",
+  debounce(() => {
+    filters.query = searchInput.value;
+
+    if (location.hash === "#/products") {
+      refresh();
+    } else if (filters.query.trim()) {
+      location.hash = "#/products"; // hashchange khud render kar dega
+    }
+  }, 250)
+);
+
+// Esc = search clear
+searchInput.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    searchInput.value = "";
+    searchInput.dispatchEvent(new Event("input"));
+    searchInput.blur();
+  }
+});
+
+// "/" dabane par search focus (jab kisi input mein type na kar rahe ho)
+document.addEventListener("keydown", (e) => {
+  const tag = document.activeElement.tagName;
+  if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(tag)) {
+    e.preventDefault();
+    searchInput.focus();
+  }
 });
 
 // ---- Start ----
