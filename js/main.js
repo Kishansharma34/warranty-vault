@@ -11,6 +11,8 @@ import { openProductModal } from "./pages/productModal.js";
 import { ExpiryBanner } from "./components/ExpiryBanner.js";
 import { defaultFilters } from "./utils/filters.js";
 import { debounce } from "./utils/debounce.js";
+import { toast } from "./ui/toast.js";
+import { confirmDialog } from "./ui/dialog.js";
 
 const app = document.getElementById("content");
 const searchInput = document.querySelector(".search");
@@ -58,7 +60,6 @@ function update(nextProducts) {
 // Photo IndexedDB mein save/delete karo, aur product.hasBill sahi set karo
 async function persistWithImage(product, imageAction, previous) {
   let hasBill = previous?.hasBill ?? false;
-
   try {
     if (imageAction?.type === "set") {
       await saveImage(product.id, imageAction.blob);
@@ -69,9 +70,8 @@ async function persistWithImage(product, imageAction, previous) {
     }
   } catch (err) {
     console.error(err);
-    alert("Bill photo save nahi ho payi (storage full ho sakta hai). Baaki details save ho gayi hain.");
+    toast("Bill photo save nahi ho payi (storage full ho sakta hai). Baaki details save ho gayi hain.", "error", 5000);
   }
-
   return { ...product, hasBill };
 }
 
@@ -93,19 +93,23 @@ addRoute("/products", () =>
 
 addRoute("/expiring", () =>
   renderProductList(app, products, {
-    title: "⏰ Expiring / Expired",
+    title: "\u23F0 Expiring / Expired",
     filter: (p) => p.status !== "active",
-    emptyText: "Sab products warranty mein hain 🎉",
+    emptyText: "Sab products warranty mein hain \uD83C\uDF89",
   })
 );
 
 addRoute("/settings", () =>
   renderSettings(app, {
     productCount: products.length,
-    onExport: () => exportBackup(products),
+    onExport: () => {
+      exportBackup(products);
+      toast("Backup file download ho rahi hai", "success");
+    },
     onImport: async (file) => {
       const { products: merged, stats } = await importBackup(file, products);
       commit(merged);
+      toast(`Backup restore ho gaya (${merged.length} products)`, "success");
       return { ...stats, total: merged.length };
     },
   })
@@ -113,18 +117,27 @@ addRoute("/settings", () =>
 
 addRoute("/product/:id", ({ id }) => {
   const product = products.find((p) => p.id === id);
-
   renderProductDetail(app, product, {
     onEdit: () =>
       openProductModal(async (updated, imageAction) => {
         const saved = await persistWithImage(updated, imageAction, product);
         update(products.map((p) => (p.id === saved.id ? saved : p)));
+        toast("Product update ho gaya", "success");
       }, product),
-    onDelete: () => {
-      if (!confirm(`"${product.name}" delete karna hai? Ye wapas nahi aayega.`)) return;
+    onDelete: async () => {
+      const ok = await confirmDialog({
+        title: "Product delete karna hai?",
+        message: `"${product.name}" hamesha ke liye delete ho jayega. Ye wapas nahi aayega.`,
+        icon: "\uD83D\uDDD1\uFE0F",
+        danger: true,
+        confirmText: "Haan, delete karo",
+        cancelText: "Nahi",
+      });
+      if (!ok) return;
       commit(products.filter((p) => p.id !== product.id));
       deleteImage(product.id).catch(() => {}); // photo bhi hatao
       location.hash = "#/";
+      toast("Product delete ho gaya", "success");
     },
   });
 });
@@ -134,6 +147,7 @@ document.getElementById("addBtn").addEventListener("click", () => {
   openProductModal(async (newProduct, imageAction) => {
     const saved = await persistWithImage(newProduct, imageAction, null);
     update([saved, ...products]);
+    toast("Product save ho gaya", "success");
   });
 });
 
@@ -144,13 +158,11 @@ app.addEventListener("click", (e) => {
 });
 
 // Search: type rukne ke 250ms baad filter lagao
-searchInput.placeholder = "🔍 Search products...  ( / dabao )";
-
+searchInput.placeholder = "\uD83D\uDD0D Search products...  ( / dabao )";
 searchInput.addEventListener(
   "input",
   debounce(() => {
     filters.query = searchInput.value;
-
     if (location.hash === "#/products") {
       refresh();
     } else if (filters.query.trim()) {
@@ -187,7 +199,10 @@ refresh = startRouter((path) => {
 
 renderBanner();
 notifyOnOpen(products);
+
 import "./ui/mobileNav.js";
 import "./ui/pwa.js";
-
 import "./ui/theme.js";
+import "./ui/profileCard.js";
+import "./ui/thumbs.js";
+import "./ui/motion.js";

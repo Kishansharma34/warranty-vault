@@ -149,7 +149,7 @@ export function renderProductDetail(container, product, { onEdit, onDelete }) {
       <h2 class="section-title">&#129534; Bill</h2>
       <div class="bill-box" id="billBox">${
         product.hasBill
-          ? "Photo load ho rahi hai..."
+          ? `<div class="skeleton skeleton-img" role="status" aria-label="Photo load ho rahi hai"></div>`
           : "Bill ki photo nahi lagayi. Edit karke add kar sakte ho."
       }</div>
 

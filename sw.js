@@ -7,17 +7,18 @@ const ASSETS = [
   "./icons/icon-192.png", "./icons/icon-512.png",
   "./css/variables.css", "./css/global.css", "./css/layout.css", "./css/components.css",
   "./css/modal.css", "./css/detail.css", "./css/toolbar.css", "./css/bill.css",
-  "./css/settings.css", "./css/print.css", "./css/mobile.css", "./css/theme.css", "./css/design.css", "./css/gradient.css", "./css/dashboard.css",
+  "./css/settings.css", "./css/print.css", "./css/mobile.css", "./css/polish.css", "./css/theme.css", "./css/design.css", "./css/gradient.css", "./css/dashboard.css",
   "./js/main.js", "./js/router.js", "./js/data/dummyProducts.js",
   "./js/services/storage.js", "./js/services/imageDB.js", "./js/services/backup.js", "./js/services/reminders.js",
   "./js/utils/dates.js", "./js/utils/warrantyStatus.js", "./js/utils/format.js", "./js/utils/validate.js",
+  "./js/utils/dates.js", "./js/utils/warrantyStatus.js", "./js/utils/brand.js", "./js/utils/validate.js",
   "./js/utils/filters.js", "./js/utils/debounce.js", "./js/utils/compressImage.js",
   "./js/utils/download.js", "./js/utils/calendar.js",
   "./js/components/StatCard.js", "./js/components/ProductCard.js",
   "./js/components/ProductForm.js", "./js/components/ExpiryBanner.js",
   "./js/pages/dashboard.js", "./js/pages/productList.js", "./js/pages/productDetail.js",
   "./js/pages/productModal.js", "./js/pages/settings.js",
-  "./js/ui/mobileNav.js", "./js/ui/pwa.js", "./js/ui/theme.js",
+  "./js/ui/mobileNav.js", "./js/ui/pwa.js", "./js/ui/profileCard.js", "./js/ui/toast.js", "./js/ui/dialog.js", "./js/ui/countUp.js", "./js/ui/thumbs.js", "./js/ui/motion.js", "./js/services/profile.js", "./js/ui/theme.js",
 ];
 
 self.addEventListener("install", (event) => {

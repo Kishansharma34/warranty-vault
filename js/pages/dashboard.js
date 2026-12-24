@@ -3,10 +3,13 @@ import { StatCard } from "../components/StatCard.js";
 import { ProductCard } from "../components/ProductCard.js";
 import {
   escapeHTML,
+  formatPrice,
   formatDate,
   statusText,
   categoryIcons,
 } from "../utils/format.js";
+import { getFirstName } from "../services/profile.js";
+import { countUp } from "../ui/countUp.js";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -54,11 +57,9 @@ function monthBuckets(items) {
   });
 
   items.forEach((p) => {
-    if (p.daysLeft < 0) return; // expired wale is chart mein nahi
+    if (p.daysLeft < 0) return;
     const e = new Date(p.expiry);
-    const b = buckets.find(
-      (x) => x.year === e.getFullYear() && x.month === e.getMonth()
-    );
+    const b = buckets.find((x) => x.year === e.getFullYear() && x.month === e.getMonth());
     if (b) b.count++;
   });
 
@@ -93,6 +94,44 @@ function barsCard(items) {
           : "Agle 6 mahine mein koi warranty khatam nahi ho rahi"
       }</p>
       <div class="bars">${cols}</div>
+    </section>
+  `;
+}
+
+// ---- Category-wise kharch ----
+function categoryCard(products) {
+  const map = new Map();
+  products.forEach((p) => {
+    const key = p.category || "Other";
+    const cur = map.get(key) || { total: 0, count: 0 };
+    cur.total += Number(p.price) || 0;
+    cur.count += 1;
+    map.set(key, cur);
+  });
+
+  const rows = [...map.entries()].sort((a, b) => b[1].total - a[1].total);
+  const grand = rows.reduce((s, [, v]) => s + v.total, 0);
+
+  const list = grand
+    ? rows
+        .map(([name, v], i) => {
+          const pct = Math.round((v.total / grand) * 100);
+          const icon = categoryIcons[name] || categoryIcons.Other;
+          return `
+          <div class="cat-row">
+            <span class="cat-icon" aria-hidden="true">${icon}</span>
+            <span class="cat-name">${escapeHTML(name)} <small>${v.count} item${v.count > 1 ? "s" : ""} &middot; ${pct}%</small></span>
+            <span class="cat-amount">${formatPrice(v.total)}</span>
+            <div class="cat-track"><div class="cat-fill" style="width: ${pct}%; animation-delay: ${i * 70}ms"></div></div>
+          </div>`;
+        })
+        .join("")
+    : `<p class="chart-sub">Products mein price bharoge to yahan category-wise kharcha dikhega.</p>`;
+
+  return `
+    <section class="chart-card">
+      <h2 class="chart-title">Category-wise kharcha</h2>
+      <div class="cat-list">${list}</div>
     </section>
   `;
 }
@@ -135,25 +174,34 @@ export function renderDashboard(container, products) {
     ...getWarrantyStatus(p.purchaseDate, p.warrantyMonths),
   }));
 
+  const total = products.length;
   const count = (s) => withStatus.filter((p) => p.status === s).length;
   const counts = { active: count("active"), expiring: count("expiring"), expired: count("expired") };
+  const share = (n) => (total ? Math.round((n / total) * 100) : 0);
+  const totalValue = products.reduce((s, p) => s + (Number(p.price) || 0), 0);
 
   container.innerHTML = `
-    <h1 class="page-title">Namaste, Kishan &#128075;</h1>
+    <h1 class="page-title">Namaste, <span data-greeting-name>${escapeHTML(getFirstName())}</span> &#128075;</h1>
     <p class="page-sub">Aapki saari warranty ek nazar mein.</p>
 
     <section class="stats">
-      ${StatCard("Total", products.length)}
-      ${StatCard("Active", counts.active, "success")}
-      ${StatCard("Expiring Soon", counts.expiring, "warning")}
-      ${StatCard("Expired", counts.expired, "danger")}
+      ${StatCard("Total", total, "", { count: total, note: "Saare products" })}
+      ${StatCard("Active", counts.active, "success", { count: counts.active, percent: share(counts.active) })}
+      ${StatCard("Expiring Soon", counts.expiring, "warning", { count: counts.expiring, percent: share(counts.expiring) })}
+      ${StatCard("Expired", counts.expired, "danger", { count: counts.expired, percent: share(counts.expired) })}
+      ${StatCard("Total Value", formatPrice(totalValue), "value", {
+        count: totalValue,
+        money: true,
+        note: `${total} product${total === 1 ? "" : "s"} par kul kharcha`,
+      })}
     </section>
 
     ${
-      products.length
+      total
         ? `<div class="dash-grid">
-             ${donutCard(counts, products.length)}
+             ${donutCard(counts, total)}
              ${barsCard(withStatus)}
+             ${categoryCard(products)}
              ${upcomingCard(withStatus)}
            </div>`
         : ""
@@ -161,7 +209,7 @@ export function renderDashboard(container, products) {
 
     <h2 class="section-title">Saare Products</h2>
     ${
-      products.length
+      total
         ? `<div class="grid">${products.map(ProductCard).join("")}</div>`
         : `<div class="empty">
              <div class="empty-icon" aria-hidden="true">&#128737;&#65039;</div>
@@ -170,4 +218,6 @@ export function renderDashboard(container, products) {
            </div>`
     }
   `;
+
+  countUp(container);
 }

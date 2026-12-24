@@ -8,6 +8,15 @@ import {
   sortOptions,
 } from "../utils/filters.js";
 
+const VIEW_KEY = "warranty-vault-view";
+
+function getView() {
+  try { return localStorage.getItem(VIEW_KEY) === "list" ? "list" : "grid"; } catch { return "grid"; }
+}
+function saveView(view) {
+  try { localStorage.setItem(VIEW_KEY, view); } catch {}
+}
+
 function withStatus(products) {
   return products.map((p) => ({
     ...p,
@@ -47,7 +56,7 @@ export function renderProductList(
   `;
 }
 
-// Products page: search + filters + sort
+// Products page: search + filters + sort + view toggle
 export function renderProductsPage(
   container,
   products,
@@ -55,6 +64,7 @@ export function renderProductsPage(
   { onChange, onClear }
 ) {
   const all = withStatus(products);
+  let view = getView();
 
   const opt = (value, label, current) =>
     `<option value="${value}" ${value === current ? "selected" : ""}>${label}</option>`;
@@ -74,6 +84,10 @@ export function renderProductsPage(
         ${sortOptions.map(([v, l]) => opt(v, l, filters.sort)).join("")}
       </select>
       <button type="button" class="btn-secondary" id="fClear">&#10005; Clear</button>
+      <div class="view-toggle" role="group" aria-label="View badlo">
+        <button type="button" data-view="grid" title="Grid view" aria-label="Grid view" aria-pressed="${view === "grid"}">&#9638;</button>
+        <button type="button" data-view="list" title="List view" aria-label="List view" aria-pressed="${view === "list"}">&#9776;</button>
+      </div>
     </div>
 
     <p class="result-count" id="resultCount" aria-live="polite"></p>
@@ -82,6 +96,7 @@ export function renderProductsPage(
 
   const countEl = container.querySelector("#resultCount");
   const resultsEl = container.querySelector("#results");
+  const toggle = container.querySelector(".view-toggle");
 
   // Sirf results wala hissa dobara draw hota hai, dropdowns nahi (focus bana rehta hai)
   function draw() {
@@ -92,7 +107,7 @@ export function renderProductsPage(
       : `${all.length} products`;
 
     if (items.length) {
-      resultsEl.innerHTML = `<div class="grid">${items
+      resultsEl.innerHTML = `<div class="grid ${view === "list" ? "is-list" : ""}">${items
         .map((p) => ProductCard(p))
         .join("")}</div>`;
     } else if (all.length) {
@@ -125,6 +140,17 @@ export function renderProductsPage(
     draw();
   });
   container.querySelector("#fClear").addEventListener("click", onClear);
+
+  toggle.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-view]");
+    if (!btn) return;
+    view = btn.dataset.view;
+    saveView(view);
+    toggle.querySelectorAll("button").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.view === view))
+    );
+    draw();
+  });
 
   // resultsEl har render par naya banta hai, isliye yahan listener lagana safe hai
   resultsEl.addEventListener("click", (e) => {
