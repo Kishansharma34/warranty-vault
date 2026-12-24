@@ -1,0 +1,170 @@
+/* ===== pro.css : Fintech skin (navy sidebar, light content, ek hero card) ===== */
+
+/* ---------- Variables ---------- */
+:root:not([data-theme="dark"]) {
+  --bg: #f3f5f9;
+  --card: #ffffff;
+  --surface: #ffffff;
+  --surface-strong: #ffffff;
+  --field: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e5e8ef;
+  --primary: #4f46e5;
+  --primary-dark: #4338ca;
+  --accent: #4f46e5;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 10px 28px rgba(15, 23, 42, 0.1);
+  --grad: linear-gradient(#4f46e5, #4f46e5);
+  --glow: transparent;
+  --nav-bg: #0b1226;
+}
+[data-theme="dark"] {
+  --bg: #0a0f1a;
+  --card: #121a29;
+  --surface: #121a29;
+  --surface-strong: #172033;
+  --field: #0e1522;
+  --text: #e8edf6;
+  --muted: #8a96ab;
+  --border: #223049;
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --accent: #6366f1;
+  --radius: 14px;
+  --shadow: none;
+  --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --grad: linear-gradient(#6366f1, #6366f1);
+  --glow: transparent;
+  --nav-bg: #060a14;
+}
+
+/* ---------- Background: glow/glass band ---------- */
+body { background: var(--bg) !important; color: var(--text); }
+body::before, body::after { display: none !important; }
+
+.card, .stat, .sidebar, .topbar, .profile, .dash-grid > * {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ---------- Sidebar (dark navy) ---------- */
+.sidebar, aside {
+  background: var(--nav-bg) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.05) !important;
+  box-shadow: none !important;
+  color: #cbd5e6;
+}
+.sidebar .logo, aside .logo { color: #fff !important; }
+.nav a {
+  color: #9aa7c0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 10px;
+}
+.nav a:hover { background: rgba(255, 255, 255, 0.06) !important; color: #fff !important; }
+.nav a.active, .nav a.is-active, .nav a[aria-current] {
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: #fff !important;
+  box-shadow: inset 3px 0 0 #818cf8 !important;
+}
+.sidebar-note { color: #6f7c96 !important; }
+
+.profile {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
+  color: #e8edf6 !important;
+}
+.profile small { color: #8f9bb5 !important; }
+.profile [class*="avatar"] { background: #4f46e5 !important; color: #fff !important; box-shadow: none !important; }
+
+/* ---------- Topbar + search ---------- */
+.topbar {
+  background: var(--card) !important;
+  border-bottom: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+.search {
+  background: var(--field) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
+  color: var(--text);
+}
+.search:focus { border-color: var(--primary) !important; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15) !important; }
+
+/* ---------- Page titles ---------- */
+.page-title { font-weight: 800; letter-spacing: -0.02em; color: var(--text) !important; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  background: var(--primary) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.btn:hover { background: var(--primary-dark) !important; filter: none; transform: none; }
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow) !important;
+  border-radius: var(--radius);
+}
+.card:hover {
+  transform: none !important;
+  border-color: var(--primary) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+.card h4 { font-weight: 700; color: var(--text); }
+.card .price { font-weight: 800; font-size: 1.1rem; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+
+/* ---------- Stat cards: sab plain white ---------- */
+.stat {
+  background: var(--card) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow) !important;
+  border-radius: var(--radius);
+}
+.stat * { color: inherit !important; }
+.stat :is(b, strong, .num, .n, h2, h3) {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.stat small, .stat p, .stat span { opacity: 0.7; }
+
+/* ---------- Hero card: Total Value (ek hi bold color) ---------- */
+.stat.value {
+  background: #4f46e5 !important;
+  color: #fff !important;
+  border: none !important;
+  box-shadow: 0 12px 30px rgba(79, 70, 229, 0.28) !important;
+}
+[data-theme="dark"] .stat.value { background: #4f46e5 !important; box-shadow: 0 12px 30px rgba(79, 70, 229, 0.35) !important; }
+.stat.value :is(b, strong, .num, .n, h2, h3) { font-size: 2.8rem; }
+.stat.value * { color: #fff !important; }
+
+/* ---------- Dashboard panels ---------- */
+.dash-grid > * {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow) !important;
+  border-radius: var(--radius);
+}
+
+/* ---------- Brand tile: soft tint + coloured initials ---------- */
+.thumb.brand {
+  background: hsl(var(--bh) 80% 94%) !important;
+  color: hsl(var(--bh) 55% 32%) !important;
+}
+.thumb.brand b { color: hsl(var(--bh) 55% 32%); text-shadow: none; }
+.thumb.brand small { color: hsl(var(--bh) 40% 38%); opacity: 1; }
+[data-theme="dark"] .thumb.brand { background: hsl(var(--bh) 35% 20%) !important; }
+[data-theme="dark"] .thumb.brand b { color: hsl(var(--bh) 80% 78%); }
+[data-theme="dark"] .thumb.brand small { color: hsl(var(--bh) 55% 72%); }
