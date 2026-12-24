@@ -1,6 +1,6 @@
 // Service Worker: network-first. Online ho to hamesha fresh files,
 // offline ho to cache se app chalti hai.
-const CACHE = "warranty-vault-v4";
+const CACHE = "warranty-vault-v5";
 
 const ASSETS = [
   "./", "./index.html", "./manifest.webmanifest",
@@ -8,7 +8,7 @@ const ASSETS = [
   "./css/variables.css", "./css/global.css", "./css/layout.css", "./css/components.css",
   "./css/modal.css", "./css/detail.css", "./css/toolbar.css", "./css/bill.css",
   "./css/settings.css", "./css/print.css", "./css/mobile.css", "./css/polish.css", "./css/theme.css", "./css/design.css", "./css/gradient.css", "./css/dashboard.css",
-  "./css/settings.css", "./css/print.css", "./css/mobile.css", "./css/pro.css", "./css/theme.css", "./css/design.css", "./css/gradient.css", "./css/dashboard.css",
+  "./css/settings.css", "./css/print.css", "./css/mobile.css", "./css/glass.css", "./css/theme.css", "./css/design.css", "./css/gradient.css", "./css/dashboard.css",
   "./js/main.js", "./js/router.js", "./js/data/dummyProducts.js",
   "./js/services/storage.js", "./js/services/imageDB.js", "./js/services/backup.js", "./js/services/reminders.js",
   "./js/utils/dates.js", "./js/utils/warrantyStatus.js", "./js/utils/format.js", "./js/utils/validate.js",
