@@ -1,0 +1,235 @@
+/* =====================================================
+   Modern gradient + glass theme (sabse last load hoti hai)
+   Hataane ke liye index.html se is file ki link hata do.
+   ===================================================== */
+
+/* ---------- Light palette ---------- */
+:root {
+  --primary: #6d5dfc;
+  --primary-dark: #5b4ae0;
+  --primary-light: rgba(109, 93, 252, 0.12);
+  --accent: #d946ef;
+
+  --bg: #f4f1ff;
+  --card: #ffffff;
+  --text: #1e1b4b;
+  --muted: #6b6b8d;
+  --border: rgba(99, 102, 241, 0.16);
+
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-strong: rgba(255, 255, 255, 0.92);
+  --field: rgba(255, 255, 255, 0.8);
+  --glass: rgba(255, 255, 255, 0.65);
+  --ring: rgba(139, 92, 246, 0.25);
+
+  --grad: linear-gradient(135deg, #6366f1 0%, #a855f7 55%, #ec4899 100%);
+  --glow: 0 8px 22px rgba(168, 85, 247, 0.35);
+
+  --shadow: 0 4px 24px rgba(99, 102, 241, 0.1);
+  --shadow-lg: 0 16px 40px rgba(99, 102, 241, 0.22);
+}
+
+/* ---------- Dark palette ---------- */
+:root[data-theme="dark"] {
+  --primary: #8b7cff;
+  --primary-dark: #6d5dfc;
+  --primary-light: rgba(139, 124, 255, 0.18);
+  --accent: #f472b6;
+
+  --bg: #0b0720;
+  --card: #1a1238;
+  --text: #f1eeff;
+  --muted: #a39cc9;
+  --border: rgba(255, 255, 255, 0.1);
+
+  --surface: rgba(255, 255, 255, 0.07);
+  --surface-strong: rgba(22, 14, 50, 0.9);
+  --field: rgba(255, 255, 255, 0.07);
+  --glass: rgba(11, 7, 32, 0.6);
+  --ring: rgba(167, 139, 250, 0.35);
+
+  --glow: 0 8px 26px rgba(168, 85, 247, 0.45);
+
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 16px 44px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Page background (gradient glow) ---------- */
+body { background: var(--bg); }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 8% 0%, rgba(99, 102, 241, 0.28), transparent 42%),
+    radial-gradient(circle at 95% 8%, rgba(236, 72, 153, 0.2), transparent 40%),
+    radial-gradient(circle at 55% 100%, rgba(59, 130, 246, 0.18), transparent 48%);
+}
+:root[data-theme="dark"] body::before {
+  background:
+    radial-gradient(circle at 5% 0%, rgba(124, 58, 237, 0.55), transparent 45%),
+    radial-gradient(circle at 98% 6%, rgba(219, 39, 119, 0.4), transparent 42%),
+    radial-gradient(circle at 50% 105%, rgba(37, 99, 235, 0.38), transparent 50%);
+}
+
+/* ---------- Glass surfaces ---------- */
+.sidebar,
+.card,
+.panel,
+.detail,
+.empty,
+.theme-toggle {
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.sidebar { background: var(--surface-strong); }
+
+.status-card,
+.info-item,
+.notes-box,
+.bill-box,
+.sidebar-note {
+  background: var(--field);
+}
+
+/* ---------- Sidebar ---------- */
+.logo-mark { background: var(--grad); box-shadow: var(--glow); }
+.logo-text span {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.nav a:hover { background: var(--field); color: var(--text); }
+.nav a.active {
+  background: var(--grad);
+  color: #ffffff;
+  box-shadow: var(--glow);
+}
+.nav a.active::before { display: none; }
+
+/* ---------- Topbar + search ---------- */
+.topbar { background: var(--glass); }
+.search { background-color: var(--field); }
+.search:focus { background-color: var(--surface-strong); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  background: var(--grad);
+  box-shadow: var(--glow);
+}
+.btn:hover { filter: brightness(1.08); }
+.btn-secondary { background: var(--surface); }
+.toolbar select { background-color: var(--surface); }
+
+/* ---------- Page titles (gradient text) ---------- */
+.page-title {
+  background: linear-gradient(90deg, var(--text) 30%, var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  width: fit-content;
+}
+
+/* ---------- Stat cards: rang-birange gradients ---------- */
+.stat {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  box-shadow: 0 10px 28px rgba(99, 102, 241, 0.35);
+}
+.stat.success { background: linear-gradient(135deg, #10b981, #06b6d4); box-shadow: 0 10px 28px rgba(16, 185, 129, 0.3); }
+.stat.warning { background: linear-gradient(135deg, #f59e0b, #ec4899); box-shadow: 0 10px 28px rgba(245, 158, 11, 0.3); }
+.stat.danger  { background: linear-gradient(135deg, #f43f5e, #a21caf); box-shadow: 0 10px 28px rgba(244, 63, 94, 0.32); }
+
+.stat::before,
+.stat.success::before,
+.stat.warning::before,
+.stat.danger::before {
+  background: rgba(255, 255, 255, 0.22);
+}
+.stat::after {
+  content: "";
+  position: absolute;
+  right: -28px;
+  top: -34px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  pointer-events: none;
+}
+.stat p { color: rgba(255, 255, 255, 0.88); }
+.stat h3,
+.stat.success h3,
+.stat.warning h3,
+.stat.danger h3 { color: #ffffff; }
+
+/* ---------- Product cards ---------- */
+.thumb {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.32), rgba(236, 72, 153, 0.22));
+}
+.card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 14px 38px rgba(168, 85, 247, 0.32);
+}
+.card-foot { border-top-color: var(--border); }
+.bill-tag { background: var(--primary-light); }
+
+/* ---------- Empty, detail, panels ---------- */
+.empty-icon,
+.detail-icon,
+.panel-icon {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(236, 72, 153, 0.22));
+}
+.back-link { background: var(--surface); }
+
+/* ---------- Modal solid rehta hai (padhne mein aasani) ---------- */
+.modal { background: var(--card); }
+
+/* ---------- Mobile bottom nav ---------- */
+.bottom-nav {
+  background: var(--surface-strong);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.bottom-nav__link.is-active { color: var(--accent); }
+.bottom-nav__add { background: var(--grad); box-shadow: var(--glow); }
+
+/* ---------- Print hamesha simple aur light ---------- */
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    --bg: #ffffff;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --surface: #ffffff;
+    --surface-strong: #ffffff;
+    --field: #ffffff;
+    --glass: #ffffff;
+    --primary-light: #eef2ff;
+  }
+  body::before { display: none; }
+  .sidebar, .card, .panel, .detail, .empty {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: #ffffff;
+  }
+  .page-title {
+    background: none;
+    color: #0f172a;
+  }
+  .stat, .stat.success, .stat.warning, .stat.danger {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: none;
+  }
+  .stat p, .stat h3 { color: #0f172a !important; }
+}

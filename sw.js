@@ -7,7 +7,7 @@ const ASSETS = [
   "./icons/icon-192.png", "./icons/icon-512.png",
   "./css/variables.css", "./css/global.css", "./css/layout.css", "./css/components.css",
   "./css/modal.css", "./css/detail.css", "./css/toolbar.css", "./css/bill.css",
-  "./css/settings.css", "./css/print.css", "./css/mobile.css", "./css/theme.css", "./css/design.css",
+  "./css/settings.css", "./css/print.css", "./css/mobile.css", "./css/theme.css", "./css/design.css", "./css/gradient.css", "./css/dashboard.css",
   "./js/main.js", "./js/router.js", "./js/data/dummyProducts.js",
   "./js/services/storage.js", "./js/services/imageDB.js", "./js/services/backup.js", "./js/services/reminders.js",
   "./js/utils/dates.js", "./js/utils/warrantyStatus.js", "./js/utils/format.js", "./js/utils/validate.js",
