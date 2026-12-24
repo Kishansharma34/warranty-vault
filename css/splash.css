@@ -35,3 +35,69 @@
 @keyframes splash-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { #splash { transition-duration: 0.01s; } }
 @media print { #splash { display: none !important; } }
+/* ===== svg-splash ===== */
+.sp-svg { overflow: visible; }
+.sp-ring {
+  fill: none;
+  stroke: rgba(127, 209, 196, 0.55);
+  stroke-width: 2;
+  transform-origin: 100px 100px;
+  opacity: 0;
+  animation: sp-ring 2.4s ease-out infinite;
+}
+.sp-ring.r2 { animation-delay: 1.2s; }
+@keyframes sp-ring {
+  0%   { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+.sp-float {
+  transform-origin: 100px 100px;
+  animation: sp-float 3s ease-in-out 1.8s infinite;
+}
+@keyframes sp-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-5px) scale(1.03); }
+}
+.sp-fill { opacity: 0; animation: sp-fade 0.7s ease 0.9s forwards; }
+@keyframes sp-fade { to { opacity: 0.9; } }
+.sp-line {
+  fill: none;
+  stroke: #bff0e8;
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: sp-draw 1.1s ease 0.1s forwards;
+}
+.sp-check {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: sp-draw 0.6s ease 1.2s forwards;
+}
+@keyframes sp-draw { to { stroke-dashoffset: 0; } }
+.sp-star { fill: #bff0e8; opacity: 0; animation: sp-twinkle 2s ease-in-out infinite; }
+.sp-star.s1 { animation-delay: 0.9s; }
+.sp-star.s2 { animation-delay: 1.3s; }
+.sp-star.s3 { animation-delay: 1.7s; }
+.sp-star.s4 { animation-delay: 2.1s; }
+@keyframes sp-twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.4); }
+  50%      { opacity: 1; transform: scale(1); }
+}
+.splash-title { opacity: 0; animation: sp-up 0.7s ease 1.1s forwards; }
+@keyframes sp-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 0.9; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-ring, .sp-star { display: none; }
+  .sp-float, .sp-line, .sp-check, .sp-fill, .splash-title { animation: none; }
+  .sp-line, .sp-check { stroke-dashoffset: 0; }
+  .sp-fill { opacity: 0.9; }
+  .splash-title { opacity: 0.9; }
+}

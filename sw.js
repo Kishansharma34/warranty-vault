@@ -1,6 +1,6 @@
 // Service Worker: network-first. Online ho to hamesha fresh files,
 // offline ho to cache se app chalti hai.
-const CACHE = "warranty-vault-v12";
+const CACHE = "warranty-vault-v13";
 
 const ASSETS = [
   "./", "./index.html", "./manifest.webmanifest",
@@ -22,7 +22,6 @@ const ASSETS = [
   "./js/pages/dashboard.js", "./js/pages/productList.js", "./js/pages/productDetail.js",
   "./js/pages/productModal.js", "./js/pages/settings.js",
   "./js/ui/mobileNav.js", "./js/ui/pwa.js", "./js/ui/profileCard.js", "./js/ui/toast.js", "./js/ui/dialog.js", "./js/ui/countUp.js", "./js/ui/thumbs.js", "./js/ui/motion.js", "./js/services/profile.js", "./js/ui/theme.js",
-  "./js/ui/mobileNav.js", "./js/ui/pwa.js", "./js/ui/profileCard.js", "./js/ui/toast.js", "./js/ui/dialog.js", "./js/ui/countUp.js", "./js/vendor/lottie.min.js", "./js/ui/motion.js", "./js/services/profile.js", "./js/ui/theme.js",
   "./js/ui/mobileNav.js", "./js/ui/pwa.js", "./js/ui/profileCard.js", "./js/ui/toast.js", "./js/ui/dialog.js", "./js/ui/countUp.js", "./js/ui/splash.js", "./js/ui/motion.js", "./js/services/profile.js", "./js/ui/theme.js",
 ];
 
