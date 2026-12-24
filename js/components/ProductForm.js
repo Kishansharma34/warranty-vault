@@ -14,13 +14,13 @@ export function ProductForm(product = null) {
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-header">
           <h2 id="modalTitle">${isEdit ? "Product Edit Karo" : "Naya Product Add Karo"}</h2>
-          <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+          <button type="button" class="icon-btn" data-close aria-label="Close">&#10005;</button>
         </div>
 
         <form id="productForm" novalidate>
           <div class="form-grid">
             <div class="field full">
-              <label for="name">Product Name *</label>
+              <label for="name">Product Name <span class="req">*</span></label>
               <input id="name" name="name" type="text" placeholder="Jaise: Samsung TV" value="${v(p.name)}" />
               <small class="error" data-error="name"></small>
             </div>
@@ -43,19 +43,19 @@ export function ProductForm(product = null) {
             </div>
 
             <div class="field">
-              <label for="purchaseDate">Purchase Date *</label>
+              <label for="purchaseDate">Purchase Date <span class="req">*</span></label>
               <input id="purchaseDate" name="purchaseDate" type="date" max="${todayISO()}" value="${v(p.purchaseDate)}" />
               <small class="error" data-error="purchaseDate"></small>
             </div>
 
             <div class="field">
-              <label for="warrantyMonths">Warranty (mahine) *</label>
+              <label for="warrantyMonths">Warranty (mahine) <span class="req">*</span></label>
               <input id="warrantyMonths" name="warrantyMonths" type="number" min="1" max="120" value="${v(p.warrantyMonths ?? 12)}" />
               <small class="error" data-error="warrantyMonths"></small>
             </div>
 
             <div class="field">
-              <label for="price">Price (₹)</label>
+              <label for="price">Price (&#8377;)</label>
               <input id="price" name="price" type="number" min="0" placeholder="25000" value="${p.price ? v(p.price) : ""}" />
               <small class="error" data-error="price"></small>
             </div>
@@ -67,7 +67,7 @@ export function ProductForm(product = null) {
             </div>
 
             <div class="field full">
-              <label for="billFile">🧾 Bill ki photo</label>
+              <label for="billFile">&#129534; Bill ki photo</label>
               <input id="billFile" type="file" accept="image/*" />
               <div class="bill-preview" id="billPreview" hidden>
                 <img id="billPreviewImg" alt="Bill preview" />
@@ -85,7 +85,7 @@ export function ProductForm(product = null) {
 
           <div class="form-actions">
             <button type="button" class="btn-secondary" data-close>Cancel</button>
-            <button type="submit" class="btn">${isEdit ? "💾 Update" : "💾 Save"}</button>
+            <button type="submit" class="btn">${isEdit ? "&#128190; Update" : "&#128190; Save"}</button>
           </div>
         </form>
       </div>

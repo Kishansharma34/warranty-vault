@@ -18,7 +18,7 @@ function openLightbox(url, alt) {
   document.body.insertAdjacentHTML(
     "beforeend",
     `<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bill photo">
-       <button type="button" class="lightbox-close" aria-label="Close">✕</button>
+       <button type="button" class="lightbox-close" aria-label="Close">&#10005;</button>
        <img src="${url}" alt="${alt}" />
      </div>`
   );
@@ -52,15 +52,16 @@ async function loadBill(container, product) {
 
     if (currentUrl) URL.revokeObjectURL(currentUrl);
     currentUrl = URL.createObjectURL(blob);
-
     const alt = `${product.name} ka bill`;
+
     box.innerHTML = `
       <img class="bill-img" src="${currentUrl}" alt="${escapeHTML(alt)}" title="Zoom karne ke liye click karo" />
       <div class="bill-actions">
         <small class="muted">Zoom karne ke liye photo par click karo</small>
-        <a class="btn-secondary link-btn" href="${currentUrl}" download="${escapeHTML(product.name)}-bill.jpg">⬇ Download</a>
+        <a class="btn-secondary link-btn" href="${currentUrl}" download="${escapeHTML(product.name)}-bill.jpg">&#11015;&#65039; Download</a>
       </div>
     `;
+
     box
       .querySelector(".bill-img")
       .addEventListener("click", () => openLightbox(currentUrl, escapeHTML(alt)));
@@ -72,8 +73,12 @@ async function loadBill(container, product) {
 export function renderProductDetail(container, product, { onEdit, onDelete }) {
   if (!product) {
     container.innerHTML = `
-      <a class="back-link" href="#/">← Back</a>
-      <div class="empty">Product nahi mila. Shayad delete ho gaya.</div>
+      <a class="back-link" href="#/">&larr; Back</a>
+      <div class="empty">
+        <div class="empty-icon" aria-hidden="true">&#128269;</div>
+        <h3 class="empty-title">Product nahi mila</h3>
+        <p class="empty-text">Shayad ye delete ho gaya hai.</p>
+      </div>
     `;
     return;
   }
@@ -90,50 +95,58 @@ export function renderProductDetail(container, product, { onEdit, onDelete }) {
   const percent = Math.min(100, Math.max(0, Math.round((usedDays / totalDays) * 100)));
 
   const icon = categoryIcons[product.category] || categoryIcons.Other;
+
   const phone = product.serviceCenter?.phone || "";
   const phoneHtml = phone
-    ? `<a href="tel:${escapeHTML(phone.replace(/[^\d+]/g, ""))}">📞 ${escapeHTML(phone)}</a>`
-    : "—";
+    ? `<a href="tel:${escapeHTML(phone.replace(/[^\d+]/g, ""))}">&#128222; ${escapeHTML(phone)}</a>`
+    : "&mdash;";
 
   container.innerHTML = `
-    <a class="back-link" href="#/">← Back</a>
+    <a class="back-link" href="#/">&larr; Back</a>
 
     <section class="detail">
-      <p class="print-only">Warranty Claim Sheet · WarrantyVault · ${formatDate(new Date())}</p>
+      <p class="print-only">Warranty Claim Sheet &middot; WarrantyVault &middot; ${formatDate(new Date())}</p>
 
       <div class="detail-head">
-        <div>
-          <h1>${icon} ${escapeHTML(product.name)}</h1>
-          <p>${escapeHTML(product.brand || "Brand nahi diya")} · ${escapeHTML(product.category)}</p>
+        <div class="detail-title">
+          <span class="detail-icon" aria-hidden="true">${icon}</span>
+          <div>
+            <h1>${escapeHTML(product.name)}</h1>
+            <p>${escapeHTML(product.brand || "Brand nahi diya")} &middot; ${escapeHTML(product.category)}</p>
+          </div>
         </div>
         <div class="detail-actions">
           ${
             status !== "expired"
-              ? `<button class="btn-secondary" data-action="calendar" title="Phone calendar mein reminder lagao">📅 Calendar</button>`
+              ? `<button class="btn-secondary" data-action="calendar" title="Phone calendar mein reminder lagao">&#128197; Calendar</button>`
               : ""
           }
-          <button class="btn-secondary" data-action="print" title="Claim ke liye print karo">🖨️ Print</button>
-          <button class="btn-secondary" data-action="edit">✏️ Edit</button>
-          <button class="btn-danger" data-action="delete">🗑️ Delete</button>
+          <button class="btn-secondary" data-action="print" title="Claim ke liye print karo">&#128424;&#65039; Print</button>
+          <button class="btn-secondary" data-action="edit">&#9999;&#65039; Edit</button>
+          <button class="btn-danger" data-action="delete">&#128465;&#65039; Delete</button>
         </div>
       </div>
 
       <h2 class="section-title">Warranty Status</h2>
-      <span class="badge ${status}">${statusText(status, daysLeft)}</span>
-      <div class="progress" role="progressbar" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100">
-        <div class="progress-bar ${status}" style="width: ${percent}%"></div>
+      <div class="status-card">
+        <div class="status-top">
+          <span class="badge ${status}">${statusText(status, daysLeft)}</span>
+          <small class="muted">${percent}% warranty period guzar chuka</small>
+        </div>
+        <div class="progress" role="progressbar" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar ${status}" style="width: ${percent}%"></div>
+        </div>
       </div>
-      <small class="muted">${percent}% warranty period guzar chuka</small>
 
       <div class="info-grid">
         <div class="info-item"><span>Purchase Date</span><strong>${formatDate(purchase)}</strong></div>
         <div class="info-item"><span>Expiry Date</span><strong>${formatDate(expiry)}</strong></div>
         <div class="info-item"><span>Warranty</span><strong>${escapeHTML(product.warrantyMonths)} mahine</strong></div>
-        <div class="info-item"><span>Price</span><strong>${product.price ? formatPrice(product.price) : "—"}</strong></div>
+        <div class="info-item"><span>Price</span><strong>${product.price ? formatPrice(product.price) : "&mdash;"}</strong></div>
         <div class="info-item"><span>Service Center</span><strong>${phoneHtml}</strong></div>
       </div>
 
-      <h2 class="section-title">🧾 Bill</h2>
+      <h2 class="section-title">&#129534; Bill</h2>
       <div class="bill-box" id="billBox">${
         product.hasBill
           ? "Photo load ho rahi hai..."

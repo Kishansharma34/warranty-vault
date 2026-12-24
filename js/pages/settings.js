@@ -12,53 +12,56 @@ function notifHTML() {
     return `<p class="muted">Is browser mein notifications support nahi hain.</p>`;
   }
   if (perm === "denied") {
-    return `<p class="status-msg err">Notifications block hain. Address bar ke 🔒 icon se allow karo.</p>`;
+    return `<p class="status-msg err">Notifications block hain. Address bar ke &#128274; icon se allow karo.</p>`;
   }
   if (perm === "granted") {
     return `
-      <p class="status-msg ok">✅ Notifications on hain.</p>
+      <p class="status-msg ok">&#9989; Notifications on hain.</p>
       <div class="panel-actions">
         <button type="button" class="btn-secondary" id="testNotif">Test notification bhejo</button>
       </div>`;
   }
   return `
     <div class="panel-actions">
-      <button type="button" class="btn" id="enableNotif">🔔 Notifications on karo</button>
+      <button type="button" class="btn" id="enableNotif">&#128276; Notifications on karo</button>
     </div>`;
 }
 
 export function renderSettings(container, { productCount, onExport, onImport }) {
   container.innerHTML = `
-    <h1 class="page-title">⚙️ Settings</h1>
+    <h1 class="page-title">&#9881;&#65039; Settings</h1>
 
-    <section class="panel">
-      <h2>💾 Backup & Restore</h2>
-      <p class="muted">
-        Tumhara data sirf is browser mein hai. Backup file mein saare products aur bill photos aate hain.
-        Restore karne par data <strong>merge</strong> hota hai, purana data delete nahi hota.
-      </p>
-      <p>Abhi saved products: <strong id="productCount">${productCount}</strong></p>
-      <div class="panel-actions">
-        <button type="button" class="btn" id="exportBtn">⬇ Backup download karo</button>
-        <button type="button" class="btn-secondary" id="importBtn">⬆ Backup restore karo</button>
-        <input id="importFile" type="file" accept="application/json,.json" hidden />
-      </div>
-      <p class="status-msg" id="backupMsg" aria-live="polite"></p>
-    </section>
+    <div class="settings">
+      <section class="panel">
+        <h2><span class="panel-icon" aria-hidden="true">&#128190;</span>Backup &amp; Restore</h2>
+        <p class="muted">
+          Tumhara data sirf is browser mein hai. Backup file mein saare products aur bill photos aate hain.
+          Restore karne par data <strong>merge</strong> hota hai, purana data delete nahi hota.
+        </p>
+        <p>Abhi saved products: <strong id="productCount">${productCount}</strong></p>
 
-    <section class="panel">
-      <h2>🔔 Reminders</h2>
-      <p class="muted">
-        Notification tab aati hai jab tum app kholte ho (din mein ek baar), kyunki is app ka backend nahi hai.
-        Phone par pakka reminder chahiye to product page par <strong>📅 Calendar</strong> button use karo.
-      </p>
-      <div id="notifBox">${notifHTML()}</div>
-    </section>
+        <div class="panel-actions">
+          <button type="button" class="btn" id="exportBtn">&#11015;&#65039; Backup download karo</button>
+          <button type="button" class="btn-secondary" id="importBtn">&#11014;&#65039; Backup restore karo</button>
+          <input id="importFile" type="file" accept="application/json,.json" hidden />
+        </div>
+        <p class="status-msg" id="backupMsg" aria-live="polite"></p>
+      </section>
 
-    <section class="panel">
-      <h2>📊 Storage</h2>
-      <p id="storageInfo" class="muted">Calculate ho raha hai...</p>
-    </section>
+      <section class="panel">
+        <h2><span class="panel-icon" aria-hidden="true">&#128276;</span>Reminders</h2>
+        <p class="muted">
+          Notification tab aati hai jab tum app kholte ho (din mein ek baar), kyunki is app ka backend nahi hai.
+          Phone par pakka reminder chahiye to product page par <strong>&#128197; Calendar</strong> button use karo.
+        </p>
+        <div id="notifBox">${notifHTML()}</div>
+      </section>
+
+      <section class="panel">
+        <h2><span class="panel-icon" aria-hidden="true">&#128202;</span>Storage</h2>
+        <p id="storageInfo" class="muted">Calculate ho raha hai...</p>
+      </section>
+    </div>
   `;
 
   const q = (sel) => container.querySelector(sel);
@@ -79,10 +82,10 @@ export function renderSettings(container, { productCount, onExport, onImport }) 
     say("Backup ban raha hai...");
     try {
       const r = await onExport();
-      say(`✅ ${r.products} products aur ${r.images} photos ka backup download ho gaya.`, "ok");
+      say(`\u2705 ${r.products} products aur ${r.images} photos ka backup download ho gaya.`, "ok");
     } catch (err) {
       console.error(err);
-      say(`❌ Backup nahi ban paya: ${err.message}`, "err");
+      say(`\u274C Backup nahi ban paya: ${err.message}`, "err");
     } finally {
       exportBtn.disabled = false;
     }
@@ -101,12 +104,12 @@ export function renderSettings(container, { productCount, onExport, onImport }) 
       const r = await onImport(file);
       countEl.textContent = r.total;
       say(
-        `✅ ${r.added} naye, ${r.updated} update, ${r.skipped} skip. ${r.imagesSaved} photos restore hui.` +
+        `\u2705 ${r.added} naye, ${r.updated} update, ${r.skipped} skip. ${r.imagesSaved} photos restore hui.` +
           (r.imageFailed ? ` (${r.imageFailed} photos fail)` : ""),
         "ok"
       );
     } catch (err) {
-      say(`❌ ${err.message}`, "err");
+      say(`\u274C ${err.message}`, "err");
     } finally {
       importBtn.disabled = false;
       fileInput.value = ""; // wahi file dobara chunne par bhi change event aaye
@@ -122,8 +125,9 @@ export function renderSettings(container, { productCount, onExport, onImport }) 
       notifBox.innerHTML = notifHTML();
       bindNotif();
     });
+
     notifBox.querySelector("#testNotif")?.addEventListener("click", () => {
-      const ok = showNotification("🛡️ WarrantyVault", "Notification sahi chal rahi hai!");
+      const ok = showNotification("\u{1F6E1}\uFE0F WarrantyVault", "Notification sahi chal rahi hai!");
       if (!ok) alert("Notification nahi bhej paaye. Browser/OS settings check karo.");
     });
   }

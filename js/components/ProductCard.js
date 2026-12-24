@@ -13,16 +13,23 @@ export function ProductCard(product) {
     product.warrantyMonths
   );
   const icon = categoryIcons[product.category] || categoryIcons.Other;
+  const bill = product.hasBill
+    ? `<span class="bill-tag">&#129534; Bill saved</span>`
+    : "";
 
   return `
     <article class="card" data-id="${escapeHTML(product.id)}">
       <div class="thumb">${icon}</div>
-      <h4>${escapeHTML(product.name)}</h4>
-      <small>${escapeHTML(product.brand)} · ${escapeHTML(product.category)}</small>
-      <small>Expiry: ${formatDate(expiry)}</small>
-      <p class="price">${formatPrice(product.price)}</p>
-      <span class="badge ${status}">${statusText(status, daysLeft)}</span>
-      ${product.hasBill ? `<small class="bill-tag">🧾 Bill saved</small>` : ""}
+      <div class="card-body">
+        <h4>${escapeHTML(product.name)}</h4>
+        <small>${escapeHTML(product.brand)} &middot; ${escapeHTML(product.category)}</small>
+        <small>Expiry: ${formatDate(expiry)}</small>
+        ${bill}
+      </div>
+      <div class="card-foot">
+        <span class="price">${formatPrice(product.price)}</span>
+        <span class="badge ${status}">${statusText(status, daysLeft)}</span>
+      </div>
     </article>
   `;
 }

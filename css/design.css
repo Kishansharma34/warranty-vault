@@ -1,0 +1,16 @@
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+input, select, textarea, button { font-family: inherit; }
+
+::selection { background: var(--primary); color: #ffffff; }
+
+* { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }

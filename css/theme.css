@@ -2,32 +2,48 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --primary: #6366f1;
-  --primary-light: #312e81;
+  --primary-dark: #4f46e5;
+  --primary-light: rgba(99, 102, 241, 0.16);
+  --accent: #a78bfa;
+
   --success: #34d399;
   --warning: #fbbf24;
   --danger: #f87171;
-  --bg: #0f172a;
-  --card: #1e293b;
-  --text: #f1f5f9;
-  --muted: #94a3b8;
-  --border: #334155;
-  --shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+
+  --success-bg: rgba(16, 185, 129, 0.16);
+  --success-text: #6ee7b7;
+  --warning-bg: rgba(245, 158, 11, 0.16);
+  --warning-text: #fcd34d;
+  --danger-bg: rgba(239, 68, 68, 0.16);
+  --danger-text: #fca5a5;
+
+  --bg: #0b1020;
+  --card: #151b2e;
+  --text: #e8ecf5;
+  --muted: #8b95ad;
+  --border: #263049;
+  --glass: rgba(11, 16, 32, 0.8);
+  --ring: rgba(99, 102, 241, 0.3);
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.55);
 }
 
 /* ===== Theme toggle button ===== */
 .theme-toggle {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   flex-shrink: 0;
   border: 1px solid var(--border);
   background: var(--card);
   color: var(--text);
-  border-radius: 10px;
+  border-radius: 12px;
   font-size: 18px;
   line-height: 1;
   cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
 }
-.theme-toggle:hover { border-color: var(--primary); }
+.theme-toggle:hover { border-color: var(--primary); transform: translateY(-1px); }
 .theme-toggle--floating { position: fixed; top: 12px; right: 12px; z-index: 50; }
 
 /* ===== Accessibility ===== */
@@ -46,16 +62,26 @@
   :root[data-theme="dark"] {
     color-scheme: light;
     --primary: #4f46e5;
+    --primary-dark: #4338ca;
     --primary-light: #eef2ff;
+    --accent: #7c3aed;
     --success: #10b981;
     --warning: #f59e0b;
     --danger: #ef4444;
+    --success-bg: #d1fae5;
+    --success-text: #047857;
+    --warning-bg: #fef3c7;
+    --warning-text: #b45309;
+    --danger-bg: #fee2e2;
+    --danger-text: #b91c1c;
     --bg: #ffffff;
     --card: #ffffff;
-    --text: #111827;
-    --muted: #6b7280;
-    --border: #e5e7eb;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --glass: #ffffff;
     --shadow: none;
+    --shadow-lg: none;
   }
   .theme-toggle { display: none !important; }
 }

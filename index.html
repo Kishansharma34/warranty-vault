@@ -1,52 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem("warranty-vault-theme");
-        if (!t && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
-        if (t) document.documentElement.setAttribute("data-theme", t);
-      } catch (e) {}
-    })();
-  </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Warranty Vault</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("warranty-vault-theme");
+          if (!t && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+          if (t) document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>
     <link rel="stylesheet" href="css/global.css" />
-    <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#2563eb">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="stylesheet" href="css/mobile.css">
-  <link rel="stylesheet" href="css/theme.css">
-</head>
+    <link rel="stylesheet" href="css/design.css" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#2563eb" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="stylesheet" href="css/mobile.css" />
+    <link rel="stylesheet" href="css/theme.css" />
+  </head>
   <body>
     <div class="layout">
       <aside class="sidebar">
-        <div class="logo">🛡️ WarrantyVault</div>
+        <div class="logo">
+          <span class="logo-mark" aria-hidden="true">&#128737;&#65039;</span>
+          <span class="logo-text">Warranty<span>Vault</span></span>
+        </div>
         <nav class="nav">
-          <a class="active" href="#/">🏠 Home</a>
-          <a href="#/products">📦 Products</a>
-          <a href="#/expiring">⏰ Expiring Soon</a>
-          <a href="#/settings">⚙️ Settings</a>
+          <a class="active" href="#/"><span class="nav-icon" aria-hidden="true">&#127968;</span>Home</a>
+          <a href="#/products"><span class="nav-icon" aria-hidden="true">&#128230;</span>Products</a>
+          <a href="#/expiring"><span class="nav-icon" aria-hidden="true">&#9200;</span>Expiring Soon</a>
+          <a href="#/settings"><span class="nav-icon" aria-hidden="true">&#9881;&#65039;</span>Settings</a>
         </nav>
+        <div class="sidebar-note">
+          &#128274; Aapka data sirf is device mein rehta hai. Koi server nahi, koi account nahi.
+        </div>
       </aside>
-
       <div class="main">
         <header class="topbar">
           <input
             class="search"
             type="search"
-            placeholder="🔍 Search products..."
+            placeholder="Search products..."
+            aria-label="Search products"
+            autocomplete="off"
           />
           <button class="btn" id="addBtn">+ Add Product</button>
         </header>
-
         <main id="content"></main>
       </div>
     </div>
-
     <script type="module" src="js/main.js"></script>
-    
   </body>
 </html>
