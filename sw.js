@@ -1,6 +1,6 @@
 // Service Worker: network-first. Online ho to hamesha fresh files,
 // offline ho to cache se app chalti hai.
-const CACHE = "warranty-vault-v1";
+const CACHE = "warranty-vault-v2";
 
 const ASSETS = [
   "./", "./index.html", "./manifest.webmanifest",
@@ -43,7 +43,7 @@ self.addEventListener("fetch", (event) => {
   if (new URL(req.url).origin !== self.location.origin) return;
 
   event.respondWith(
-    fetch(req)
+    fetch(req, { cache: "no-cache" })
       .then((res) => {
         if (res.ok) {
           const copy = res.clone();
