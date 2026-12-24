@@ -1,4 +1,6 @@
 @import "./variables.css";
+@import "./layout.css";
+@import "./components.css";
 
 * {
   box-sizing: border-box;
@@ -10,10 +12,6 @@ body {
   font-family: "Inter", "Segoe UI", sans-serif;
   background: var(--bg);
   color: var(--text);
-}
-
-#app {
-  padding: 24px;
 }
 
 button {

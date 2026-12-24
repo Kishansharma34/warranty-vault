@@ -7,11 +7,32 @@
     <link rel="stylesheet" href="css/global.css" />
   </head>
   <body>
-    <div id="app">
-      <h1>🛡️ Warranty Vault</h1>
-      <p id="status">Loading...</p>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="logo">🛡️ WarrantyVault</div>
+        <nav class="nav">
+          <a class="active" href="#/">🏠 Home</a>
+          <a href="#/products">📦 Products</a>
+          <a href="#/expiring">⏰ Expiring Soon</a>
+          <a href="#/settings">⚙️ Settings</a>
+        </nav>
+      </aside>
+
+      <div class="main">
+        <header class="topbar">
+          <input
+            class="search"
+            type="search"
+            placeholder="🔍 Search products..."
+          />
+          <button class="btn" id="addBtn">+ Add Product</button>
+        </header>
+
+        <main id="content"></main>
+      </div>
     </div>
 
     <script type="module" src="js/main.js"></script>
+    
   </body>
 </html>

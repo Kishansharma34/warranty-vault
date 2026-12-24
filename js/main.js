@@ -1,7 +1,6 @@
-import { getWarrantyStatus } from "./utils/warrantyStatus.js";
+import { dummyProducts } from "./data/dummyProducts.js";
+import { renderDashboard } from "./pages/dashboard.js";
 
-const result = getWarrantyStatus("2024-01-12", 24);
-console.log(result);
+const content = document.getElementById("content");
 
-document.getElementById("status").textContent =
-  `Status: ${result.status} | Days left: ${result.daysLeft}`;
+renderDashboard(content, dummyProducts);

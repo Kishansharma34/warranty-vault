@@ -1,0 +1,120 @@
+.search {
+  flex: 1;
+  max-width: 340px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.btn {
+  background: var(--primary);
+  color: #fff;
+  border: 0;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.page-title {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: 18px;
+  margin: 28px 0 14px;
+}
+
+/* Stat cards */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.stat {
+  background: var(--card);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.stat p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.stat h3 {
+  font-size: 30px;
+  margin-top: 6px;
+}
+
+.stat.success h3 { color: var(--success); }
+.stat.warning h3 { color: var(--warning); }
+.stat.danger h3 { color: var(--danger); }
+
+/* Product cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.thumb {
+  height: 100px;
+  background: var(--primary-light);
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.card h4 { margin-bottom: 4px; }
+.card small { color: var(--muted); display: block; }
+.card .price { margin-top: 6px; font-weight: 600; }
+
+.badge {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge.active   { background: #d1fae5; color: #047857; }
+.badge.expiring { background: #fef3c7; color: #b45309; }
+.badge.expired  { background: #fee2e2; color: #b91c1c; }
+
+.empty {
+  color: var(--muted);
+  padding: 24px;
+  background: var(--card);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
