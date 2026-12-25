@@ -1,0 +1,159 @@
+/* mint.css - Mint Teal (#14B8A6) skin. Loads right after lumina.css */
+
+:root:root:root {
+  --primary: #14b8a6;
+  --accent: #2dd4bf;
+  --primary-light: rgba(20, 184, 166, 0.16);
+  --bg: #031316;
+  --card: rgba(4, 30, 32, 0.55);
+  --text: #e8fbf7;
+  --muted: rgba(190, 230, 224, 0.68);
+  --border: rgba(255, 255, 255, 0.11);
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-strong: rgba(255, 255, 255, 0.09);
+  --field: rgba(255, 255, 255, 0.06);
+  --glass: rgba(4, 30, 32, 0.55);
+  --ring: rgba(20, 184, 166, 0.45);
+  --grad: linear-gradient(135deg, #14b8a6, #0d9488);
+  --glow: 0 0 24px rgba(20, 184, 166, 0.35);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 18px 50px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+/* ===== background ===== */
+html:root:root {
+  background:
+    radial-gradient(60% 55% at 0% 100%, rgba(20, 184, 166, 0.30), transparent 70%),
+    radial-gradient(55% 45% at 85% 0%, rgba(13, 148, 136, 0.22), transparent 70%),
+    radial-gradient(70% 60% at 100% 100%, rgba(2, 10, 14, 0.9), transparent 70%),
+    linear-gradient(160deg, #04201f 0%, #031519 55%, #020c10 100%);
+  background-attachment: fixed;
+}
+html:root body { background: transparent; }
+
+/* glowing teal wave */
+:root:root body::before {
+  content: "";
+  position: fixed;
+  inset: -8%;
+  z-index: -1;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%2314b8a6' stop-opacity='0'/%3E%3Cstop offset='.45' stop-color='%232dd4bf' stop-opacity='.9'/%3E%3Cstop offset='1' stop-color='%2314b8a6' stop-opacity='.1'/%3E%3C/linearGradient%3E%3Cfilter id='b1' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='34'/%3E%3C/filter%3E%3Cfilter id='b2'%3E%3CfeGaussianBlur stdDeviation='2'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M-100 760 C 250 820 420 380 820 460 S 1350 700 1700 120' fill='none' stroke='url(%23g)' stroke-width='90' filter='url(%23b1)' opacity='.75'/%3E%3Cpath d='M-100 760 C 250 820 420 380 820 460 S 1350 700 1700 120' fill='none' stroke='url(%23g)' stroke-width='3' filter='url(%23b2)'/%3E%3Cpath d='M-100 840 C 300 880 520 520 900 580 S 1400 760 1700 300' fill='none' stroke='url(%23g)' stroke-width='2' filter='url(%23b2)' opacity='.55'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  opacity: 0.9;
+  animation: mintDrift 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes mintDrift {
+  from { transform: translate3d(-1.5%, 1%, 0) scale(1); }
+  to   { transform: translate3d(1.5%, -1%, 0) scale(1.05); }
+}
+:root:root body::after { opacity: 0.08; }
+@media (prefers-reduced-motion: reduce) { :root:root body::before { animation: none; } }
+
+/* ===== sidebar (flat, full height) ===== */
+@media (min-width: 769px) {
+  :root:root:root .sidebar {
+    margin: 0;
+    border-radius: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: linear-gradient(180deg, rgba(4, 34, 36, 0.78), rgba(3, 22, 26, 0.86));
+    border: 0;
+    border-right: 1px solid rgba(45, 212, 191, 0.16);
+    box-shadow: 8px 0 40px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+  }
+  :root:root:root .sidebar .profile { margin-top: auto; }
+}
+:root:root:root .nav a { color: rgba(220, 245, 240, 0.78); border: 1px solid transparent; }
+:root:root:root .nav a:hover { background: rgba(20, 184, 166, 0.10); color: #fff; }
+:root:root:root .nav a.active {
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.30), rgba(20, 184, 166, 0.10));
+  border: 1px solid rgba(45, 212, 191, 0.55);
+  box-shadow: 0 0 22px rgba(20, 184, 166, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+:root:root:root .profile {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+/* ===== topbar / buttons ===== */
+:root:root:root .search,
+:root:root:root .theme-toggle {
+  background: rgba(4, 30, 32, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+:root:root:root .btn:not(.btn-secondary) {
+  background: linear-gradient(135deg, #2dd4bf, #14b8a6 55%, #0d9488);
+  color: #04201f;
+  border: 1px solid rgba(94, 234, 212, 0.6);
+  box-shadow: 0 6px 22px rgba(20, 184, 166, 0.35);
+  font-weight: 700;
+}
+:root:root:root .btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text);
+}
+
+/* ===== glass surfaces ===== */
+:root:root:root .card,
+:root:root:root .panel,
+:root:root:root .chart-card,
+:root:root:root .status-card,
+:root:root:root .upcoming,
+:root:root:root .info-item,
+:root:root:root .bill-box,
+:root:root:root .notes-box {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02)), rgba(4, 30, 32, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* ===== stat cards ===== */
+:root:root:root .stat {
+  background: linear-gradient(135deg, rgba(60, 140, 200, 0.22), rgba(20, 184, 166, 0.10)), rgba(4, 30, 32, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+:root:root:root .stat.success { background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(4, 30, 32, 0.2)), rgba(4, 30, 32, 0.55); }
+:root:root:root .stat.warning { background: linear-gradient(135deg, rgba(245, 158, 11, 0.20), rgba(4, 30, 32, 0.2)), rgba(4, 30, 32, 0.55); }
+:root:root:root .stat.danger  { background: linear-gradient(135deg, rgba(244, 63, 94, 0.20), rgba(4, 30, 32, 0.2)), rgba(4, 30, 32, 0.55); }
+:root:root:root .stat-meter > * , :root:root:root .stat-meter span { background: var(--accent); }
+
+/* ===== forms / overlays ===== */
+:root:root:root input,
+:root:root:root select,
+:root:root:root textarea {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text);
+}
+:root:root:root input:focus,
+:root:root:root select:focus,
+:root:root:root textarea:focus {
+  border-color: #14b8a6;
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.25);
+  outline: none;
+}
+:root:root:root .modal > *,
+:root:root:root .dialog,
+:root:root:root .toast {
+  background: rgba(3, 24, 27, 0.92);
+  border: 1px solid rgba(45, 212, 191, 0.22);
+  color: var(--text);
+}
+
+/* ===== small touches ===== */
+::selection { background: rgba(20, 184, 166, 0.4); color: #fff; }
+* { scrollbar-width: thin; scrollbar-color: rgba(20, 184, 166, 0.45) transparent; }
+
+/* ===== print: plain light ===== */
+@media print {
+  html:root:root { background: #fff; }
+  :root:root body::before, :root:root body::after { display: none; }
+  :root:root:root .card, :root:root:root .panel, :root:root:root .stat { background: #fff; color: #000; border: 1px solid #ccc; box-shadow: none; }
+}

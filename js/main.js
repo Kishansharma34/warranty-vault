@@ -208,3 +208,4 @@ import "./ui/thumbs.js";
 import "./ui/motion.js";
 import "./ui/splash.js";
 import "./ui/ribbons.js";
+import "./ui/smoothCursor.js";
