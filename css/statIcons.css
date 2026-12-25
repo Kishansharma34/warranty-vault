@@ -1,0 +1,46 @@
+/* statIcons.css - stat chips ke emojis ki jagah SVG line icons.
+   Icon = currentColor (lumina.css se gradient), background chip ka wahi. */
+.stat::before {
+  content: "" !important;
+  color: #14b8a6;
+}
+.stat.success::before { color: #34d399; }
+.stat.warning::before { color: #fbbf24; }
+.stat.danger::before  { color: #fb7185; }
+.stat.value::before   { color: #a7f3d0; }
+
+/* default: box (Total) */
+.stat::before {
+  -webkit-mask: var(--si-box) center / 24px 24px no-repeat;
+          mask: var(--si-box) center / 24px 24px no-repeat;
+}
+.stat.success::before {
+  -webkit-mask-image: var(--si-check);
+          mask-image: var(--si-check);
+}
+.stat.warning::before {
+  -webkit-mask-image: var(--si-clock);
+          mask-image: var(--si-clock);
+}
+.stat.danger::before {
+  -webkit-mask-image: var(--si-minus);
+          mask-image: var(--si-minus);
+}
+.stat.value::before {
+  -webkit-mask-image: var(--si-wallet);
+          mask-image: var(--si-wallet);
+}
+
+/* icons as SVG data-URI, stroke = currentColor */
+:root {
+  --si-box: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 8 12 3 3 8l9 5 9-5Z'/%3E%3Cpath d='M3 8v8l9 5 9-5V8'/%3E%3Cpath d='M12 13v8'/%3E%3C/svg%3E");
+  --si-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8 12.5 2.8 2.8L16 9.5'/%3E%3C/svg%3E");
+  --si-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
+  --si-minus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12h8'/%3E%3C/svg%3E");
+  --si-wallet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5'/%3E%3Cpath d='M16 13h2'/%3E%3C/svg%3E");
+}
+
+/* mobile chips (38px) par icon bhi chhota */
+@media (max-width: 600px) {
+  .stat::before { -webkit-mask-size: 19px 19px; mask-size: 19px 19px; }
+}
