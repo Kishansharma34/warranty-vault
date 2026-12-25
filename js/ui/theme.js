@@ -1,3 +1,4 @@
+import { icon } from "../utils/icons.js";
 const KEY = "warranty-vault-theme";
 const root = document.documentElement;
 const metaTheme = document.querySelector('meta[name="theme-color"]');
@@ -13,7 +14,7 @@ function getTheme() {
 
 function paint(button, theme) {
   const dark = theme === "dark";
-  button.textContent = dark ? "☀️" : "🌙";
+  button.innerHTML = icon(dark ? "sun" : "moon");
   button.setAttribute("aria-pressed", String(dark));
   const label = dark ? "Light mode chalu karo" : "Dark mode chalu karo";
   button.setAttribute("aria-label", label);

@@ -1,0 +1,14 @@
+/* ico.css - inline SVG icons */
+.ico { width: 1.15em; height: 1.15em; flex: none; display: inline-block; vertical-align: -0.2em; }
+[data-icon] { display: inline-flex; align-items: center; justify-content: center; }
+.nav-icon .ico { width: 1.3em; height: 1.3em; }
+.logo-mark { color: #effffb; }
+.logo-mark .ico { width: 1.4em; height: 1.4em; }
+.note-ico { display: inline-flex; vertical-align: -0.15em; margin-right: 4px; }
+.note-ico .ico { width: 1em; height: 1em; }
+.banner-ico { display: inline-flex; color: #fbbf24; }
+.banner-ico .ico { width: 1.3em; height: 1.3em; }
+.banner button .ico { width: 1em; height: 1em; }
+.theme-toggle .ico { width: 1.25em; height: 1.25em; }
+.profile-edit .ico { width: 1em; height: 1em; opacity: 0.8; }
+.dialog svg.ico { width: 1.7em; height: 1.7em; }

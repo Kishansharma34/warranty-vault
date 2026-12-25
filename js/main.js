@@ -211,3 +211,4 @@ import "./ui/ribbons.js";
 import "./ui/smoothCursor.js";
 import "./ui/topo.js";
 import "./ui/iconSwap.js";
+import "./utils/icons.js";

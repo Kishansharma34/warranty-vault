@@ -1,3 +1,4 @@
+import { icon } from "../utils/icons.js";
 import { getName, setName, getInitials } from "../services/profile.js";
 import { askText } from "./dialog.js";
 import { toast } from "./toast.js";
@@ -12,7 +13,7 @@ function render() {
         <strong></strong>
         <small>Naam badalne ke liye click karo</small>
       </span>
-      <span class="profile-edit" aria-hidden="true">&#9998;&#65039;</span>
+      <span class="profile-edit" aria-hidden="true">${icon("pencil")}</span>
     </button>`;
   host.querySelector(".avatar").textContent = getInitials();
   host.querySelector("strong").textContent = getName();
@@ -26,7 +27,7 @@ if (host) {
     const value = await askText({
       title: "Aapka naam",
       message: "Dashboard par yehi naam dikhega.",
-      icon: "&#128100;",
+      icon: icon("user"),
       value: getName(),
       confirmText: "Save",
     });

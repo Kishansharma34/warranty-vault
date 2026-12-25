@@ -1,4 +1,5 @@
 import { escapeHTML } from "../utils/format.js";
+import { icon } from "../utils/icons.js";
 
 export function ExpiryBanner(items) {
   const names = items
@@ -13,12 +14,12 @@ export function ExpiryBanner(items) {
 
   return `
     <div class="banner" role="alert">
-      <span aria-hidden="true">&#9888;&#65039;</span>
+      <span class="banner-ico" aria-hidden="true">${icon("alert")}</span>
       <p>
         ${items.length} product${items.length > 1 ? "s" : ""} ki warranty jaldi khatam ho rahi hai:
         ${names}${more}. <a href="#/expiring">Dekho</a>
       </p>
-      <button type="button" data-dismiss aria-label="Band karo">&#10005;</button>
+      <button type="button" data-dismiss aria-label="Band karo">${icon("x")}</button>
     </div>
   `;
 }
