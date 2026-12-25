@@ -1,6 +1,6 @@
 // Service Worker: network-first. Online ho to hamesha fresh files,
 // offline ho to cache se app chalti hai.
-const CACHE = "warranty-vault-v23";
+const CACHE = "warranty-vault-v24";
 
 const ASSETS = [
   "./", "./index.html", "./manifest.webmanifest",
