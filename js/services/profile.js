@@ -1,18 +1,28 @@
-const KEY = "warranty-vault-name";
-const DEFAULT_NAME = "Kishan Sharma";
+import { currentUser, userKey } from "./auth.js";
+
+const LEGACY_KEY = "warranty-vault-name";
+
+function key() {
+  const user = currentUser();
+  return user ? userKey(user.id, "name") : LEGACY_KEY;
+}
+
+function defaultName() {
+  return currentUser()?.name || "Guest";
+}
 
 export function getName() {
   try {
-    return (localStorage.getItem(KEY) || "").trim() || DEFAULT_NAME;
+    return (localStorage.getItem(key()) || "").trim() || defaultName();
   } catch {
-    return DEFAULT_NAME;
+    return defaultName();
   }
 }
 
 export function setName(name) {
   const clean = String(name).trim().replace(/\s+/g, " ").slice(0, 40);
   if (!clean) return getName();
-  try { localStorage.setItem(KEY, clean); } catch {}
+  try { localStorage.setItem(key(), clean); } catch {}
   window.dispatchEvent(new CustomEvent("profile-changed"));
   return clean;
 }

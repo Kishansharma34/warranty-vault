@@ -1,3 +1,5 @@
+import { accountPanelHTML } from "./login.js";
+import { currentUser } from "../services/auth.js";
 import { formatSize } from "../utils/compressImage.js";
 import {
   notificationPermission,
@@ -32,6 +34,7 @@ export function renderSettings(container, { productCount, onExport, onImport }) 
     <h1 class="page-title">&#9881;&#65039; Settings</h1>
 
     <div class="settings">
+      ${accountPanelHTML(currentUser())}
       <section class="panel">
         <h2><span class="panel-icon" aria-hidden="true">&#128190;</span>Backup &amp; Restore</h2>
         <p class="muted">

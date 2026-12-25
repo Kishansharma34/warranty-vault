@@ -1,0 +1,48 @@
+/* Topbar Logout button: gradient ring, hover par label khulta hai aur red glow aata hai */
+.wv-logout {
+  position: relative; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 40px; min-width: 40px; padding: 0 11px;
+  border: 1.5px solid transparent; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: .9rem; font-weight: 700; letter-spacing: .2px;
+  color: #fecdd3;
+  background:
+    linear-gradient(#111a2c, #111a2c) padding-box,
+    linear-gradient(135deg, #fb7185, #f59e0b) border-box;
+  overflow: hidden;
+  transition: color .25s, box-shadow .25s, transform .2s, padding .25s;
+}
+:root[data-theme="light"] .wv-logout {
+  color: #be123c;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(135deg, #fb7185, #f59e0b) border-box;
+}
+.wv-logout::before {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(135deg, #f43f5e, #f59e0b);
+  opacity: 0; transition: opacity .25s;
+}
+.wv-logout__icon, .wv-logout__label { position: relative; z-index: 1; }
+.wv-logout__icon { display: grid; place-items: center; transition: transform .25s; }
+.wv-logout__icon svg { width: 19px; height: 19px; display: block; }
+.wv-logout__label {
+  max-width: 0; opacity: 0; margin-left: 0; white-space: nowrap; overflow: hidden;
+  transition: max-width .3s ease, opacity .2s, margin-left .3s;
+}
+@media (hover: hover) and (min-width: 721px) {
+  .wv-logout:hover, .wv-logout:focus-visible { padding: 0 15px 0 12px; }
+  .wv-logout:hover .wv-logout__label,
+  .wv-logout:focus-visible .wv-logout__label { max-width: 80px; opacity: 1; margin-left: 8px; }
+}
+.wv-logout:hover, .wv-logout:focus-visible {
+  color: #fff; transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(244, 63, 94, .45);
+}
+.wv-logout:hover::before, .wv-logout:focus-visible::before { opacity: 1; }
+.wv-logout:hover .wv-logout__icon { transform: translateX(2px); }
+.wv-logout:active { transform: scale(.95); }
+.wv-logout:focus-visible { outline: 2px solid #fb7185; outline-offset: 2px; }
+@media (max-width: 720px) {
+  .wv-logout { width: 40px; padding: 0; }
+}
