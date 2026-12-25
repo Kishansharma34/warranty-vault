@@ -16,7 +16,7 @@
   --shadow: 0 14px 36px rgba(2, 10, 14, 0.35);
   --shadow-lg: 0 24px 54px rgba(2, 10, 14, 0.5);
   --grad: linear-gradient(135deg, #5fb8ad, #2f7f8c);
-  --glow: 0 10px 26px rgba(95, 184, 173, 0.35);
+  --glow: 0 10px 26px #5fb8ad59;
   color-scheme: dark;
 }
 
@@ -27,7 +27,7 @@ html {
   background-image:
     radial-gradient(60% 85% at 92% 78%,  #091115 0%, #0c1a20 52%, rgba(12,26,32,0) 100%),
     radial-gradient(66% 92% at 84% 74%,  #24505c 0%, rgba(36,80,92,0) 78%),
-    radial-gradient(62% 58% at 14% 46%,  #e2eeec 0%, #c9dcd9 38%, rgba(201,220,217,0) 76%),
+    radial-gradient(62% 58% at 14% 46%,  #26413d 0%, #93beb7 38%, rgba(201,220,217,0) 76%),
     radial-gradient(40% 36% at 0% 0%,    #6aa59d 0%, rgba(106,165,157,0) 74%),
     linear-gradient(125deg, #9cbdb8 0%, #3f6c73 50%, #0b1519 100%) !important;
   background-attachment: fixed !important;

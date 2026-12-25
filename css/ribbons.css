@@ -1,0 +1,11 @@
+#ribbonFx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  background: transparent;
+  opacity: 0.95;
+}
+@media print { #ribbonFx { display: none; } }
