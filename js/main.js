@@ -23,7 +23,6 @@ import "./ui/thumbs.js";
 import "./ui/motion.js";
 import "./ui/splash.js";
 import "./ui/ribbons.js";
-import "./ui/smoothCursor.js";
 import "./ui/topo.js";
 import "./ui/iconSwap.js";
 import "./utils/icons.js";

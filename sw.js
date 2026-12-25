@@ -1,6 +1,6 @@
 // Service Worker: network-first. Online ho to hamesha fresh files,
 // offline ho to cache se app chalti hai.
-const CACHE = "warranty-vault-v27";
+const CACHE = "warranty-vault-v28";
 
 const ASSETS = [
   "./js/ui/logoutBtn.js", "./css/logout.css",
@@ -11,7 +11,7 @@ const ASSETS = [
   "./css/modal.css", "./css/detail.css", "./css/toolbar.css", "./css/bill.css",
   "./css/settings.css", "./css/print.css", "./css/mobile.css", "./css/polish.css", "./css/theme.css", "./css/design.css", "./css/gradient.css", "./css/dashboard.css",
   "./css/settings.css", "./css/print.css", "./css/mobile.css", "./css/splash.css", "./css/theme.css", "./css/design.css", "./css/gradient.css", "./css/dashboard.css",
-  "./css/settings.css", "./css/print.css", "./css/mobile.css", "./css/lumina.css","./css/statIcons.css","./js/utils/icons.js","./css/ico.css","./js/ui/iconSwap.js","./js/ui/icons.js","./css/icons.css","./js/ui/topo.js","./css/topo.css","./js/ui/smoothCursor.js","./css/smoothCursor.css","./css/mint.css","./css/ribbons.css","./js/ui/ribbons.js", "./css/theme.css", "./css/design.css", "./css/gradient.css", "./css/dashboard.css",
+  "./css/settings.css", "./css/print.css", "./css/mobile.css", "./css/lumina.css","./css/statIcons.css","./js/utils/icons.js","./css/ico.css","./js/ui/iconSwap.js","./js/ui/icons.js","./css/icons.css","./js/ui/topo.js","./css/topo.css","./css/mint.css","./css/ribbons.css","./js/ui/ribbons.js", "./css/theme.css", "./css/design.css", "./css/gradient.css", "./css/dashboard.css",
   "./css/settings.css", "./css/print.css", "./css/mobile.css", "./css/glass.css", "./css/theme.css", "./css/design.css", "./css/gradient.css", "./css/dashboard.css",
   "./js/main.js", "./js/router.js", "./js/data/dummyProducts.js",
   "./js/services/storage.js", "./js/services/imageDB.js", "./js/services/backup.js", "./js/services/reminders.js",
