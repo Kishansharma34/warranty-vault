@@ -1,0 +1,11 @@
+#topoFx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  background: transparent;
+  opacity: 1;
+}
+@media print { #topoFx { display: none; } }
